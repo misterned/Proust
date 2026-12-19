@@ -53,10 +53,13 @@ def nettoyer_commun(t):
     t = re.sub(r"\[\?\]", " ", t)
     t = re.sub(r"\[illisible\]|\[[^\]]*illisible[^\]]*\]", f" {ILL} ", t)
     t = t.replace("---", " ").replace("**", " ")
-    # coupures en fin de ligne : « ap-\nporta », « qu'\nune »
-    t = re.sub(r"-\s*\n\s*", "", t)
-    t = re.sub(r"'\s*\n\s*", "'", t)
-    return t
+    return joindre_coupures(t)
+
+
+def joindre_coupures(t):
+    """Coupures en fin de ligne : « ap-\nporta » (ou « ap-\n-porta »), « qu'\nune »."""
+    t = re.sub(r"-\s*\n\s*-?", "", t)
+    return re.sub(r"'\s*\n\s*", "'", t)
 
 
 def traiter_marges(t, garder):
@@ -118,7 +121,7 @@ def lire_sortie(chemin):
             folios[courant] = []
         elif courant and not ligne.startswith("#"):
             folios[courant].append(ligne)
-    return {f: "\n".join(l) for f, l in folios.items()}
+    return {f: joindre_coupures("\n".join(l)) for f, l in folios.items()}
 
 
 # --------------------------------------------------------------------------

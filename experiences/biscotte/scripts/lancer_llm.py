@@ -13,6 +13,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -21,11 +23,19 @@ CONSIGNE = re.search(r"## Consigne donnée aux LLM\s+```\n(.*?)```",
                      (ICI.parent / "PROTOCOLE.md").read_text(encoding="utf-8"), re.S).group(1).strip()
 
 
-def appel(url, entetes, corps):
-    req = urllib.request.Request(url, data=json.dumps(corps).encode(), method="POST",
-                                 headers={"content-type": "application/json", **entetes})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.load(r)
+def appel(url, entetes, corps, essais=6):
+    """POST JSON ; réessaie sur 429/5xx (modèle surchargé), avec attente croissante."""
+    for essai in range(essais):
+        req = urllib.request.Request(url, data=json.dumps(corps).encode(), method="POST",
+                                     headers={"content-type": "application/json", **entetes})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or essai == essais - 1:
+                raise
+            print(f"  HTTP {e.code}, nouvel essai dans {15 * 2 ** essai} s", file=sys.stderr)
+            time.sleep(15 * 2 ** essai)
 
 
 def gemini(modele, png):
