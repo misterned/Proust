@@ -1,0 +1,4 @@
+opencv-python-headless
+pillow
+kraken==7.3
+pyspellchecker
