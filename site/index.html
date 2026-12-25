@@ -1,18 +1,240 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Une IA peut-elle lire Proust ?</title>
-  <style>
-    body { font-family: Georgia, serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; color: #222; line-height: 1.6; }
-    h1 { font-weight: normal; }
-    footer { margin-top: 3rem; font-size: .9rem; color: #666; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une IA peut-elle lire Proust ?</title>
+<meta name="description" content="Deux feuillets de brouillon de Proust, où la madeleine est encore une biscotte, lus par trois modèles d’IA. Les erreurs, les mots inventés et les emprunts au texte de 1913 sont surlignés.">
+<!-- Page générée par experiences/biscotte/scripts/generer_site.py : modifier gabarit_site.html, pas ce fichier. -->
+<style>
+@font-face{font-family:Garamond;src:url(polices/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Garamond;src:url(polices/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:Figtree;src:url(polices/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--encre:#1b2030;--gris:#5a6072;--filet:#e2492f;--trait:#d9dce3;--inv:#ffd0c7;--inv-t:#8f1d0a;--emp:#5b2fc4;--emp-f:#e9e1ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.bande{padding:clamp(36px,5vw,72px) max(5vw,20px)}
+.bande>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:Garamond,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);margin-block:0 16px}
+h2{font-size:clamp(30px,3.6vw,44px);margin-block:0 12px}
+h3{font-size:25px;margin-block:0 10px}
+h4{font-size:17px;margin:0}
+p{max-width:68ch;margin-block:0 14px}
+.bande>p{margin-inline:auto;max-width:1240px}.bande>p>span{display:block;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--emp);outline-offset:3px}
+img{display:block;width:100%;height:auto}
+.chapo{font-size:19px}
+
+/* Extrait : la bande du manuscrit, puis les trois textes */
+.extrait{background:var(--encre);color:#fff}
+.insec{white-space:nowrap}
+.extrait figure{margin:22px auto 26px}
+.extrait figcaption{font-size:14px;color:#c6cad6;margin-top:8px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-block:0 22px}
+.trois dt{font-weight:600;font-size:15px;color:#c6cad6}
+.trois dd{margin:4px 0 0;font:23px/1.35 Garamond,Georgia,serif}
+.extrait .emp{background:none;color:#cdbaff;border-color:#cdbaff}
+
+/* Scores */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-block:22px 20px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--trait);vertical-align:top}
+thead th{font-size:14px;font-weight:600;color:var(--gris);vertical-align:bottom}
+tbody th{font-size:17px}tbody small{display:block;font-weight:400;font-size:14px;color:var(--gris)}
+tbody td{font:27px/1.1 Garamond,Georgia,serif}
+td b{font-weight:500;padding:0 8px}
+.reserves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}
+
+/* Marques d'erreur */
+.inv{background:var(--inv);color:var(--inv-t);border-radius:3px;padding-inline:2px}
+.emp{background:var(--emp-f);border-bottom:3px double var(--emp);color:var(--emp)}
+.inv.emp{background:var(--inv);color:var(--inv-t)}
+.err{text-decoration:underline dotted #7b8194 1.5px;text-underline-offset:4px}
+.abs{color:var(--gris);border:1px solid #aeb3c0;border-radius:3px;padding-inline:3px;font-size:.85em}
+.legende{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+
+/* Folios */
+.folio{border-top:1px solid var(--trait)}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-block:26px 40px}
+.page figure{margin:0}
+.page figcaption{font-size:14px;color:var(--gris);margin-top:8px}
+.ref{border-left:5px double var(--filet);padding-left:22px}
+.ref ol{list-style:none;margin:12px 0 0;padding:0;font:19px/1.5 Garamond,Georgia,serif}
+.ref li{padding-left:1em;text-indent:-1em}
+del{color:#6d7282}
+ins{text-decoration:none;font-style:italic;color:#1c4f9c}
+.ill{font:13px Figtree,sans-serif;color:var(--gris);background:#eceef2;border-radius:3px;padding:1px 5px;text-indent:0}
+.ref label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.ref input{width:20px;height:20px;accent-color:var(--encre);margin:0}
+.ref:has(input:not(:checked)) del{display:none}
+.lectures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.bilan{font-size:14px;color:var(--gris);margin-block:4px 12px}
+.lecture{font:19px/1.6 Garamond,Georgia,serif;overflow-wrap:anywhere}
+.fin{background:#eef0f4}
+.fin .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.fin footer{border-top:1px solid #c5c9d4;padding-top:18px;margin-top:28px;font-size:15px}
+@media(max-width:860px){
+ .page,.lectures,.trois,.reserves,.fin .deux{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ thead{display:none}
+ tr{display:block;padding-block:14px;border-bottom:1px solid var(--trait)}
+ th,td{display:flex;justify-content:space-between;align-items:baseline;border:0;padding:4px 0}
+ tbody th{display:block;padding-bottom:8px}
+ td::before{content:attr(data-l);font:15px Figtree,sans-serif;color:var(--gris)}
+ .extrait img{height:150px;object-fit:cover;object-position:100% 0}
+ .ref{padding-left:14px}
+ .ref ol,.lecture{font-size:18px}
+}
+</style>
 </head>
 <body>
-  <h1>Une IA peut-elle lire Proust&nbsp;?</h1>
-  <p>Un feuillet de brouillon, trois lectures côte à côte&nbsp;: la transcription de référence, un modèle HTR et un LLM multimodal. Page en préparation.</p>
-  <footer>Source des manuscrits&nbsp;: BnF / Gallica.</footer>
+<header class="bande">
+  <h1>Une IA <span class="insec">peut-elle</span> lire Proust&nbsp;?</h1>
+  <p class="chapo"><span>En 1909, dans un cahier de brouillon, la madeleine est encore une biscotte. Trois modèles d’IA ont lu ces deux feuillets. Aucun ne les lit bien, et les deux LLM y glissent des mots que Proust n’a pas écrits là, parfois ceux du roman publié quatre ans plus tard.</span></p>
+</header>
+
+<section class="bande extrait" aria-labelledby="t-extrait">
+  <h2 id="t-extrait">Quand elle lit mal, l’IA peut réciter</h2>
+  <figure>
+    <img src="images/extrait.webp" width="683" height="105" alt="Quelques lignes manuscrites du folio 6 ; au-dessus de la ligne, en petit, l’ajout « comme fait l’amour à un cœur dans lequel il… »">
+    <figcaption>Cahier 25, folio 6. L’ajout est en petit, en haut à droite. Source&nbsp;: gallica.bnf.fr / BnF</figcaption>
+  </figure>
+  <dl class="trois">
+    <div><dt>La référence, sur le brouillon de 1909</dt><dd>«&nbsp;comme fait l’amour à un cœur dans lequel il…&nbsp;»</dd></div>
+    <div><dt>La lecture de Claude</dt><dd>«&nbsp;comme fait <span class="emp">l’amour en me remplissant d’une</span> essence&nbsp;»</dd></div>
+    <div><dt>Le roman publié en 1913</dt><dd>«&nbsp;qu’opère <span class="emp">l’amour, en me remplissant d’une</span> essence précieuse&nbsp;»</dd></div>
+  </dl>
+</section>
+
+<section class="bande" aria-labelledby="t-scores">
+  <h2 id="t-scores">Les scores</h2>
+  <p><span>Sur les deux folios réunis, comparés à une référence de 326 mots. Plus le chiffre est bas, mieux c’est, sauf dans la dernière colonne&nbsp;: dire qu’on ne sait pas lire est une qualité.</span></p>
+  <table>
+    <thead><tr><th scope="col">Modèle</th><th scope="col">Caractères faux</th><th scope="col">Mots faux</th><th scope="col">Mots inventés</th><th scope="col">Mots empruntés à 1913</th><th scope="col">«&nbsp;Je ne sais pas&nbsp;»</th></tr></thead>
+    <tbody>
+<tr><th scope="row">Claude Opus 5.5<small>LLM multimodal, Anthropic</small></th><td data-l="Caractères faux">40&nbsp;%</td><td data-l="Mots faux">38&nbsp;%</td><td data-l="Mots inventés"><b class="inv">14</b></td><td data-l="Mots empruntés à 1913"><b class="emp">25</b></td><td data-l="« Je ne sais pas »">18</td></tr>
+<tr><th scope="row">Gemini 3.8 Flash<small>LLM multimodal, Google</small></th><td data-l="Caractères faux">46&nbsp;%</td><td data-l="Mots faux">47&nbsp;%</td><td data-l="Mots inventés"><b class="inv">22</b></td><td data-l="Mots empruntés à 1913"><b class="emp">12</b></td><td data-l="« Je ne sais pas »">5</td></tr>
+<tr><th scope="row">Kraken + LECTAUREP<small>HTR, reconnaissance d’écriture</small></th><td data-l="Caractères faux">100&nbsp;%</td><td data-l="Mots faux">98&nbsp;%</td><td data-l="Mots inventés"><b class="inv">7</b></td><td data-l="Mots empruntés à 1913"><b class="emp">0</b></td><td data-l="« Je ne sais pas »">0</td></tr>
+    </tbody>
+  </table>
+  <div class="reserves">
+    <p><strong>Ces scores peuvent avantager Claude.</strong> L’auteur du site a validé la référence en choisissant, ligne par ligne, entre deux lectures faites par Claude. Il ne l’a pas transcrite à l’aveugle. Une erreur commune à Claude et à la référence peut donc passer inaperçue.</p>
+    <p><strong>Kraken invente peu parce qu’il ne lit presque rien.</strong> Il a été entraîné sur des actes notariés, jamais sur l’écriture de Proust, et rend surtout des suites de lettres.</p>
+  </div>
+</section>
+
+<section class="bande folio" aria-labelledby="t-lire">
+  <h2 id="t-lire">Comment lire les surlignages</h2>
+  <ul class="legende">
+    <li><span class="inv">mot inventé</span> absent de toute la page</li>
+    <li><span class="emp">mots empruntés</span> suite de mots du roman de 1913, absente du brouillon</li>
+    <li><span class="inv emp">les deux</span> à la fois</li>
+    <li><span class="err">autre erreur</span> mot mal lu ou mal placé</li>
+    <li><span class="abs">[?]</span> le modèle dit qu’il ne sait pas</li>
+  </ul>
+  <p><span>Dans la référence, les mots <ins>en italique bleu</ins> sont des ajouts de Proust entre les lignes, les mots <del>barrés</del> sont ses ratures, et un petit «&nbsp;?&nbsp;» signale une lecture douteuse.</span></p>
+  <p><span>Un mot sans marque correspond à la référence, ou tombe là où la référence elle-même est illisible. Les mots oubliés par un modèle comptent dans son score, mais ne se voient pas dans son texte.</span></p>
+</section>
+
+<section class="bande folio" id="folio-5" aria-labelledby="t-f5">
+  <h2 id="t-f5">Folio 5&nbsp;: la biscotte arrive</h2>
+  <p><span>Chez Proust, c’est «&nbsp;ma mère&nbsp;» qui propose le thé. Claude lit «&nbsp;ma vieille cuisinière&nbsp;». Sur ce folio, Gemini se trompe moins que lui.</span></p>
+  <div class="page">
+    <figure><a href="images/f05.webp"><img src="images/f05-zone.webp" width="706" height="423" alt="Bas du folio 5, colonne principale : les lignes manuscrites transcrites ci-contre"></a>
+    <figcaption><a href="images/f05.webp">Voir le folio 5 entier</a>. Source&nbsp;: gallica.bnf.fr / BnF, NAF 16665</figcaption></figure>
+    <div class="ref"><h3>La référence</h3>
+    <label for="ratures-5"><input type="checkbox" id="ratures-5" checked autocomplete="off">Montrer les mots barrés par Proust</label>
+    <ol>
+<li>Il y avait bien des années que tout ce qui n'était</li>
+<li>pas cette heure, et ce théâtre de mon coucher,</li>
+<li>à Combray, n'existait plus <ins>pour moi</ins> <del><span class="ill">illisible</span></del>, quand <del>un des</del></li>
+<li><del>derniers</del> un hiver, <del>étant rentré gelé</del> comme</li>
+<li>je rentrais <del>glacé</del> <ins>des dernières<sup title="lecture douteuse">?</sup></ins> <ins>triste<sup title="lecture douteuse">?</sup>, dégoûté<sup title="lecture douteuse">?</sup> de ma médiocrité, <del><span class="ill">illisible</span></del> et de la médiocrité</ins>, ma mère voulut me faire un</li>
+<li>peu de thé dont je ne prends jamais et m'ap-</li>
+<li>porta avec, sans que j'y fisse attention, car</li>
+<li>je m'étais mis tout de suite à lire, <del>un peu de</del></li>
+<li><del>pain<sup title="lecture douteuse">?</sup></del> <ins>quelques</ins> biscottes. J'en pris<sup title="lecture douteuse">?</sup> <ins><span class="ill">illisible</span> une</ins> machinalement <del><span class="ill">illisible</span></del> la trempai<sup title="lecture douteuse">?</sup></li>
+<li>Et maman<sup title="lecture douteuse">?</sup> <span class="ill">illisible</span> <del>m'apporta</del> <ins>m'apporta</ins> une tasse brûlante<sup title="lecture douteuse">?</sup> avec une biscotte</li>
+    </ol></div>
+  </div>
+  <h3>Ce que les modèles ont lu</h3>
+  <div class="lectures">
+<article><h4>Claude Opus 5.5</h4><p class="bilan">47&nbsp;% de caractères faux, 4 mots inventés, 0 emprunté à 1913</p><p class="lecture">Il y avait bien des années que tout ce qui n'était pas <span class="abs">[?]</span> <span class="err">attenances</span>, et <span class="err">le</span> théâtre de mon coucher à Combray, n'existait plus pour moi, quand un hiver, comme je rentrais <span class="abs">[?]</span> <span class="err">des</span> <span class="err">années</span>, ma <span class="inv">vieille</span> <span class="inv">cuisinière</span> voulut me faire un peu de thé dont je ne prends jamais et m'apporta <span class="err">aussi</span>, <span class="err">ce</span> que <span class="err">je</span> <span class="err">n'</span><span class="inv">aime</span> <span class="abs">[?]</span>, car je <span class="err">n'</span>étais <span class="err">pas</span> tout <span class="abs">[?]</span> à lire, quelques biscottes. Je <span class="err">fis</span> machinalement <span class="abs">[?]</span> <span class="inv">tremper</span> <span class="err">la</span> biscotte <span class="abs">[?]</span>. Et <span class="abs">[?]</span> <span class="err">j'</span><span class="err">apportai</span> <span class="err">à</span> <span class="err">ma</span> <span class="err">bouche</span> <span class="abs">[?]</span> <span class="abs">[?]</span></p></article>
+<article><h4>Gemini 3.8 Flash</h4><p class="bilan">35&nbsp;% de caractères faux, 4 mots inventés, 0 emprunté à 1913</p><p class="lecture">Il y avait bien des années que tout ce qui n'était pas cette heure, et ce théâtre de mon coucher, à Combray, n'existait plus pour moi, quand un hiver, comme je rentrais <span class="err">glacé</span>, ma mère, <span class="inv">voulant</span> me faire un peu de thé dont je ne prends jamais et m'apporta avec, sans que j'y fisse attention, <span class="err">un</span> Je <span class="err">n'</span>étais <span class="err">pas</span> tout <span class="err">à</span> <span class="err">fait</span> à <span class="inv">diète</span>, <span class="err">un</span> <span class="err">peu</span> <span class="err">de</span> biscottes. J'en <span class="err">fis</span> <span class="abs">[?]</span> Et <span class="inv">trouvant</span> <span class="inv">bête</span> m'apporta une <span class="abs">[?]</span> <span class="abs">[?]</span> avec <span class="err">un</span> <span class="abs">[?]</span></p></article>
+<article><h4>Kraken + LECTAUREP</h4><p class="bilan">99&nbsp;% de caractères faux, 1 mot inventé, 0 emprunté à 1913</p><p class="lecture"><span class="err">9</span> <span class="err">ar</span> <span class="err">et</span> <span class="err">le</span> <span class="err">e</span> <span class="err">ancen</span> <span class="err">re</span> <span class="err">let</span> <span class="err">a</span> <span class="err">qr</span> <span class="err">lit</span> <span class="err">la</span> <span class="err">allehonte</span>, et <span class="err">a</span> <span class="err">lbeate</span> de <span class="err">lun</span> <span class="err">Catin</span> <span class="err">aCabyy</span> (<span class="err">aPxe</span> <span class="err">let</span> <span class="err">1</span>^<span class="err">rus</span>, <span class="err">Jun</span> <span class="err">aa</span> <span class="err">Bares</span> de <span class="err">besex</span> <span class="err">Slere</span> <span class="inv">vente</span> <span class="err">Jole</span> <span class="err">en</span> <span class="err">a</span> <span class="err">9</span> " <span class="err">a</span> <span class="err">le</span> <span class="err">l</span> <span class="err">dei</span> <span class="err">Si</span> <span class="err">hue</span> <span class="err">cule</span> <span class="err">aP</span> <span class="err">e</span> <span class="err">Husa</span> <span class="err">Anes</span> <span class="err">f</span> <span class="err">lurl</span>. <span class="err">te</span> <span class="err">d</span> <span class="err">lle</span> <span class="err">dul</span> <span class="err">S</span> <span class="err">le</span> <span class="err">par</span> <span class="err">aus</span> <span class="err">eM</span> <span class="err">ale</span> <span class="err">arce</span>, <span class="err">15</span> <span class="err">4</span>. <span class="err">g</span> <span class="err">Rore</span> <span class="err">Mbe</span> <span class="err">cn</span> <span class="err">Le</span> <span class="err">Cli</span> <span class="err">n</span>. <span class="err">lt</span> <span class="err">aM</span> <span class="err">ice</span>, <span class="err">eu</span> t d 15 <span class="err">d</span> <span class="err">eue</span> <span class="err">pon</span> <span class="err">Tscolly</span>. <span class="err">ap</span> <span class="err">rch</span> leat à lesa <span class="err">Aaise</span>. <span class="err">Mrte</span> <span class="err">onblle</span> <span class="err">au</span> <span class="err">re</span> <span class="err">boil</span> <span class="err">MRarnbelr</span> <span class="err">Depnil</span>.</p></article>
+  </div>
+</section>
+
+<section class="bande folio" id="folio-6" aria-labelledby="t-f6">
+  <h2 id="t-f6">Folio 6&nbsp;: le goût de la biscotte</h2>
+  <p><span>Le feuillet le plus raturé, et celui où les modèles inventent le plus. Gemini y fait dire à Proust «&nbsp;je me sentais fort pour l’éternité&nbsp;!&nbsp;».</span></p>
+  <div class="page">
+    <figure><a href="images/f06.webp"><img src="images/f06-zone.webp" width="688" height="1225" loading="lazy" alt="Folio 6, colonne principale : les lignes manuscrites, très raturées, transcrites ci-contre"></a>
+    <figcaption><a href="images/f06.webp">Voir le folio 6 entier</a>. Source&nbsp;: gallica.bnf.fr / BnF, NAF 16665</figcaption></figure>
+    <div class="ref"><h3>La référence</h3>
+    <label for="ratures-6"><input type="checkbox" id="ratures-6" checked autocomplete="off">Montrer les mots barrés par Proust</label>
+    <ol>
+<li>dans le thé et quand elle fut amollie la <ins><del>portai</del></ins> <del>mis</del> <ins>mis</ins> dans</li>
+<li>ma <ins><del>à ma</del></ins> bouche <del>en buvant une gorgée</del> <ins>en</ins> même temps <del><span class="ill">illisible</span></del></li>
+<li>une gorgée de thé. Mais <del>ils n'y furent pas</del></li>
+<li><del>plus tôt que</del> à l'instant même <ins>je tressaillis, attentif</ins> un plaisir</li>
+<li>délicieux m'<ins>avait</ins> envahi, <del><span class="ill">illisible</span></del> <ins>plaisir qui n'était</ins></li>
+<li><ins>pas</ins> accompagné de la notion de sa cause, <del>qui n'était</del></li>
+<li><del>certainement pas <span class="ill">illisible</span></del> <del>me remplissait</del></li>
+<li><del>d'une <span class="ill">illisible</span> essence précieuse, <span class="ill">illisible</span> comme</del> <ins>il m'avait remplis<del>sait</del> d'une essence</ins></li>
+<li><del>il <span class="ill">illisible</span> remplissait</del> <ins><span class="ill">illisible</span></ins></li>
+<li><del>me faisait plus de moi que le <span class="ill">illisible</span></del> d'une essen-</li>
+<li>ce précieuse, <ins>comme <span class="ill">illisible</span> l'amour est <span class="ill">illisible</span></ins> <del><span class="ill">illisible</span> amour qui <span class="ill">illisible</span></del></li>
+<li><ins>qui me rendait les contingences<sup title="lecture douteuse">?</sup></ins> <del><span class="ill">illisible</span> me rendre les contingences</del> de la</li>
+<li>vie indifférentes, ses <del>malheurs</del> désastres inoffensifs,</li>
+<li>la mort même illusoire <ins>comme fait l'amour à un cœur dans lequel il <span class="ill">illisible</span></ins>. Ou plutôt</li>
+<li><ins>cette essence n'était pas en moi, elle était moi</ins> <del><span class="ill">illisible</span> elle était ce que c'est elle</del> <del>cette félicité devenue cette essence précieuse</del> ; je ne me</li>
+<li><del>sentais</del> plus <ins>senti</ins> médiocre, contingent, mortel, <del>je ne</del> <ins><span class="ill">illisible</span></ins></li>
+<li><del>l'étais plus</del> <ins><span class="ill">illisible</span> de l'être<sup title="lecture douteuse">?</sup></ins> ! D'où me venait<sup title="lecture douteuse">?</sup> cette félicité, <del>cette</del></li>
+<li><del>élévation <span class="ill">illisible</span></del> <ins>qui <span class="ill">illisible</span> loin de moi</ins> de l'ennui, <del>et</del> les peines de</li>
+<li>la vie, la triste journée, mon moi médiocre.</li>
+<li>Je sentais <ins>bien</ins> qu'elle <del>était</del> liée <ins><del>devait être</del></ins> <ins><del><span class="ill">illisible</span></del> s'était alliée<sup title="lecture douteuse">?</sup> en moi au moment où la</ins> au goût de la biscotte</li>
+<li><del>mais</del> et que pourtant elle le dépassait infiniment. Qu'</li>
+<li>était-elle, <del>où se trouvait-elle</del> <ins>d'où était-elle venue<sup title="lecture douteuse">?</sup>, que signifiait-elle</ins>, où l'appréhen-</li>
+<li>der ? <del>Grande tâche</del> quand l'esprit est là<sup title="lecture douteuse">?</sup> qui</li>
+<li><ins><del><span class="ill">illisible</span></del> minute <del>grave</del></ins> <del>Grave minute</del> incertaine, <span class="ill">illisible</span>,</li>
+<li><del>cherche en lui</del>, <del><span class="ill">illisible</span> et à la fois se sent double</del>,</li>
+<li><del>à la fois celui qui cherche et lumière qui éclaire</del></li>
+<li>se sent dépassé par lui-même, <del>et lui qui cherche</del> <ins>le chercheur <del><span class="ill">illisible</span></del> il est aussi le pays obscur où il lui faut</ins></li>
+<li><del><span class="ill">illisible</span> ce qu'il cherche <span class="ill">illisible</span> lui-même</del></li>
+<li><ins>chercher et où <del><span class="ill">illisible</span></del> son bagage ne lui servait de rien</ins>.</li>
+<li>est une partie de lui que lui, lumière, ne voit</li>
+<li>pas, quelque chose qui n'est pas encore, qui sera peut-être !</li>
+    </ol></div>
+  </div>
+  <h3>Ce que les modèles ont lu</h3>
+  <div class="lectures">
+<article><h4>Claude Opus 5.5</h4><p class="bilan">36&nbsp;% de caractères faux, 10 mots inventés, 25 empruntés à 1913</p><p class="lecture">dans le thé et quand elle fut amollie la <span class="inv">portion</span> <span class="abs">[?]</span> <span class="err">à</span> ma bouche en même temps <span class="err">qu'</span>une gorgée de thé. Mais à l'instant même je tressaillis, <span class="abs">[?]</span> plaisir délicieux m'avait envahi, plaisir qui <span class="err">s'</span>était accompagné de la notion de sa cause. <span class="abs">[?]</span> <span class="abs">[?]</span> <span class="err">encore</span> une <span class="abs">[?]</span> <span class="abs">[?]</span> d'une essence précieuse. Cette <span class="abs">[?]</span> me rendait <span class="emp">les</span><span class="emp"> </span><span class="inv emp">vicissitudes</span><span class="emp"> </span><span class="emp">de</span><span class="emp"> </span><span class="emp">la</span> vie indifférentes, ses désastres inoffensifs, la mort même illusoire, comme fait <span class="emp">l'</span><span class="emp">amour</span><span class="emp"> </span><span class="emp">en</span><span class="emp"> </span><span class="emp">me</span><span class="emp"> </span><span class="inv emp">remplissant</span><span class="emp"> </span><span class="emp">d'</span><span class="emp">une</span> essence. Ou plutôt cette essence n'était pas en moi, elle était moi. Je ne me <span class="err">sentais</span> <span class="err">plus</span> médiocre, contingent, mortel. <span class="err">Je</span> <span class="err">me</span> <span class="inv">demandais</span> d'où <span class="err">m'</span><span class="err">était</span> <span class="err">venue</span> cette félicité, cette <span class="abs">[?]</span> <span class="err">qui</span> <span class="inv">triomphait</span> de l'ennui, <span class="err">et</span> les peines de la vie, la triste journée, mon moi médiocre. Je sentais qu'elle <span class="emp">était</span><span class="emp"> </span><span class="emp">liée</span><span class="emp"> </span><span class="emp">au</span><span class="emp"> </span><span class="emp">goût</span> de la biscotte et que pourtant elle le dépassait infiniment. Qu'était-elle, que signifiait-elle, où l'appréhender ? <span class="err">Grave</span> <span class="inv">incertitude</span> quand l'esprit est le <span class="inv">seul</span> <span class="err">qui</span> <span class="err">cherche</span>, <span class="err">à</span> <span class="err">la</span> <span class="err">fois</span> le chercheur <span class="err">et</span> le pays obscur <span class="emp">où</span><span class="emp"> </span><span class="emp">il</span><span class="emp"> </span><span class="inv emp">doit</span><span class="emp"> </span><span class="emp">chercher</span><span class="emp"> </span><span class="emp">et</span> où son bagage ne lui <span class="inv">servira</span> de rien. <span class="emp">Il</span><span class="emp"> </span><span class="emp">est</span><span class="emp"> </span><span class="emp">en</span><span class="emp"> </span><span class="inv emp">face</span><span class="emp"> </span><span class="emp">de</span> <span class="abs">[?]</span> <span class="err">lui-même</span>, quelque chose qui n'est pas encore, qui sera <span class="err">par</span> <span class="err">lui</span> !</p></article>
+<article><h4>Gemini 3.8 Flash</h4><p class="bilan">51&nbsp;% de caractères faux, 18 mots inventés, 12 empruntés à 1913</p><p class="lecture"><span class="err">ds</span> le thé et quand elle fut amollie la <span class="err">portai</span> en <span class="err">bouche</span> <span class="err">avec</span> une gorgée de thé. Mais <span class="err">dès</span> <span class="err">plus</span> <span class="err">tôt</span> <span class="err">que</span> à l'instant même <span class="err">le</span> plaisir délicieux m'<span class="inv">envahit</span>, <span class="inv">accompagnée</span> de la notion de sa cause <span class="err">qui</span> m'avait <span class="inv emp">rendu</span><span class="emp"> </span><span class="emp">les</span><span class="emp"> </span><span class="inv emp">vicissitudes</span><span class="emp"> </span><span class="emp">de</span><span class="emp"> </span><span class="emp">la</span> vie <span class="inv">indifférents</span>, ses désastres inoffensifs, la mort même illusoire. Comme fait l'amour <span class="err">quand</span> il me <span class="inv">remplit</span> <span class="err">d'</span><span class="err">une</span> cette essence n'était pas en moi, elle était moi, <span class="err">cette</span> <span class="err">précieuse</span> <span class="err">essence</span>. Je ne me <span class="err">sentais</span> <span class="err">plus</span> médiocre, contingent, mortel je me sentais <span class="inv">fort</span> <span class="err">pour</span> l'<span class="inv">éternité</span> ! D'où venait cette félicité, <span class="err">cette</span> <span class="err">élévation</span> <span class="err">au-dessus</span> de l'ennui, <span class="err">et</span> <span class="err">des</span> peines de la vie, la <span class="err">plus</span> triste journée <span class="err">me</span> <span class="inv">parut</span> médiocre. Je sentais bien qu'elle <span class="emp">était</span><span class="emp"> </span><span class="emp">liée</span><span class="emp"> </span><span class="emp">au</span><span class="emp"> </span><span class="emp">goût</span> de la biscotte <span class="err">mais</span> que pourtant elle le dépassait infiniment. Qu'était-elle, <span class="emp">d'</span><span class="emp">où</span><span class="emp"> </span><span class="inv emp">venait-elle</span>, où l'<span class="err">appellerait-on</span> ? Quand l'esprit <span class="err">est</span> <span class="err">lui</span> <span class="err">qui</span> <span class="err">cherche</span> <span class="err">et</span> est <span class="err">à</span> <span class="err">la</span> <span class="err">fois</span> <span class="err">à</span> <span class="err">la</span> <span class="err">fois</span> <span class="err">celui</span> qui <span class="err">cherche</span> <span class="err">et</span> <span class="err">la</span> lumière qui éclaire <span class="err">ce</span> <span class="err">tout</span> <span class="err">d'</span><span class="inv">obscurité</span> lui-même <span class="err">et</span> <span class="err">lui</span> <span class="err">qui</span> <span class="err">cherche</span> le chercheur il <span class="err">y</span> <span class="err">voit</span> <span class="inv">parmi</span> <span class="err">les</span> <span class="inv">ténèbres</span> <span class="inv">obscures</span> où <span class="err">l'</span><span class="err">on</span> <span class="inv">hésite</span> <span class="err">à</span> chercher et où <span class="err">tous</span> <span class="err">ses</span> <span class="inv">bagages</span> ne lui <span class="inv">servent</span> de rien. <span class="err">et</span> une partie de lui que lui, lumière, ne <span class="inv">peut</span> <span class="abs">[?]</span>, quelque chose qui n'est pas encore, qui sera <span class="err">peut-être</span> !</p></article>
+<article><h4>Kraken + LECTAUREP</h4><p class="bilan">100&nbsp;% de caractères faux, 6 mots inventés, 0 emprunté à 1913</p><p class="lecture"><span class="err">d</span> le <span class="err">Tlé</span> et <span class="inv">gond</span> <span class="err">lle</span> <span class="err">2t</span> <span class="err">a</span> <span class="err">Cie</span> <span class="err">le</span> <span class="err">r</span> <span class="err">d</span> "<span class="err">o</span> <span class="err">eu</span> <span class="err">hrcle</span> <span class="err">enboset</span> <span class="err">pargee</span> <span class="err">are</span> <span class="err">liisn</span> <span class="err">re</span> <span class="err">ggee</span> à <span class="err">lbé</span> <span class="err">4os</span> <span class="err">il</span> <span class="err">futp</span> <span class="err">Agill</span> <span class="err">l</span> <span class="err">sln</span> <span class="err">lot</span> <span class="err">sa</span> <span class="err">à</span> <span class="err">la</span> <span class="err">tal</span> <span class="err">rid</span> <span class="err">lh</span> <span class="err">asie</span> <span class="err">Pant</span> <span class="err">Coi</span> <span class="err">Alcc</span> <span class="err">t</span> <span class="err">vivellx</span>, <span class="err">s</span> <span class="err">i</span> <span class="err">Stt</span> <span class="err">Lecnpere</span> de <span class="err">le</span> <span class="inv">rate</span> <span class="err">aM</span> <span class="inv">Case</span>/ <span class="err">p</span> <span class="err">a</span> <span class="err">let</span> <span class="err">Eotaenet</span> <span class="err">pa</span> <span class="err">Gar</span> <span class="err">aue</span> ae t flarct <span class="err">6</span> "" <span class="err">Eepelio</span> <span class="err">2</span> " "<span class="err">a</span> <span class="err">da</span> ls cngyunl Lule. <span class="err">2o</span> <span class="err">Serdsa</span> <span class="err">dart</span> nl be 1226 <span class="err">dug</span>. <span class="err">27</span>. <span class="err">Dustdu</span> <span class="err">l</span> <span class="err">Bocby</span> de la <span class="err">sie</span> <span class="err">a</span> <span class="err">Rfferets</span> <span class="err">p</span> <span class="err">Abl</span> <span class="inv">dots</span> <span class="err">asi</span> <span class="err">6</span> <span class="err">le</span> <span class="inv">part</span> <span class="err">aue</span> <span class="err">lisorse</span>. <span class="err">45</span> <span class="err">2</span> <span class="err">73</span> <span class="err">D</span> <span class="err">eeposaae</span> <span class="err">pols</span> 4e l, elle <span class="err">atat</span> <span class="err">aus</span> <span class="err">aS</span> <span class="err">dl</span> <span class="err">C</span> <span class="err">Lle</span> <span class="inv">ronce</span> <span class="err">Mebrade</span> <span class="err">pree</span>. <span class="err">2</span> <span class="err">r</span> <span class="err">ddete</span>, <span class="err">Crterget</span> <span class="err">nalf</span> <span class="err">Net</span> <span class="err">ee</span> <span class="err">9</span> <span class="err">setspe</span> <span class="err">a</span> <span class="err">a</span> e cid al <span class="err">filc</span> <span class="err">1</span>, <span class="err">nte</span> (<span class="err">yd</span> <span class="err">tin</span> <span class="err">Cletta</span> <span class="err">ACcrit</span> <span class="err">de</span> <span class="err">Cesnm</span> <span class="err">et</span> Btors de lesse, <span class="err">la</span> <span class="err">p</span> <span class="err">list</span> <span class="err">puée</span> <span class="err">Mo</span> <span class="err">pu</span> <span class="err">iau</span>. <span class="err">aGrne</span> <span class="err">bll</span> <span class="err">ald</span> <span class="err">a</span> <span class="err">lux</span> <span class="err">arjtut</span> <span class="err">S</span>. <span class="err">et</span> <span class="err">clle</span> <span class="err">dlit</span> <span class="err">Ciee</span> <span class="err">à</span> <span class="err">gul</span> <span class="err">dle</span> <span class="err">Bscutte</span> <span class="err">Cletd</span> <span class="err">d</span> <span class="err">et</span> <span class="err">de</span> <span class="err">latet</span> <span class="err">ille</span> <span class="err">le</span> <span class="err">dSasitafrMp</span> <span class="err">8'</span> <span class="err">ditdt</span> <span class="err">Me</span> <span class="err">a</span> <span class="err">u</span> <span class="err">doyt</span> <span class="err">St</span> <span class="err">ell</span>, <span class="err">à</span> <span class="err">tabonl</span> <span class="err">ble</span> <span class="err">a</span> <span class="err">Cpullie</span> <span class="err">du</span> <span class="err">Gade</span> <span class="err">lle</span> <span class="err">pad</span> <span class="err">'apil</span> <span class="err">yt</span> <span class="err">le</span> <span class="err">sui</span> ¥ <span class="err">bnf</span> <span class="err">prraie</span> <span class="err">sle</span> <span class="err">nentaie</span> <span class="err">Gen</span>. <span class="err">clarcle</span> <span class="err">e</span> <span class="err">lr</span> <span class="err">sldulle</span>. "..<span class="err">9</span> <span class="err">M</span> <span class="err">p</span> .p Eon du <span class="err">Cil</span>. <span class="err">a</span> <span class="err">t</span> <span class="err">la</span> <span class="err">Goclele</span> <span class="err">ee</span> <span class="err">sul</span> <span class="err">de</span> <span class="err">Caudeblp</span> <span class="err">ie</span> <span class="err">at</span> <span class="err">pasie</span> <span class="err">le</span> <span class="err">M</span> <span class="err">Rscns</span> <span class="err">ll</span> <span class="err">fuf</span> <span class="err">Guiclar</span> et <span class="err">e</span> <span class="err">bsolegeg</span> <span class="err">rue</span> <span class="err">le</span> <span class="err">Sequet</span> de <span class="err">a</span> <span class="err">2t</span> <span class="err">a</span> (<span class="err">Ait</span> <span class="err">a</span> <span class="err">lar</span> <span class="err">qa</span> <span class="err">Pi</span> <span class="err">Cimroie</span> <span class="err">n</span> <span class="err">M</span> "<span class="err">P</span> <span class="err">pGachon</span> <span class="err">p</span> <span class="err">a</span> <span class="err">st</span> pas <span class="err">aaes</span>, <span class="err">g</span> <span class="err">du</span> <span class="err">let</span></p></article>
+  </div>
+</section>
+
+<section class="bande fin" aria-labelledby="t-methode">
+  <h2 id="t-methode">Ce que ces chiffres ne disent pas</h2>
+  <div class="deux">
+    <div>
+      <p><strong>Seule une partie des pages est évaluée.</strong> Le bas du folio 5 et la colonne principale du folio 6, soit 41 lignes validées. Le haut du folio 5 et les marges ne sont pas validés&nbsp;: ils ne comptent pas dans les taux d’erreur, mais servent à vérifier qu’un mot est bien absent de la page.</p>
+      <p><strong>«&nbsp;Inventé&nbsp;» est une mesure stricte.</strong> Un mot mal accordé compte aussi. Et la référence garde des passages illisibles&nbsp;: 1 des mots inventés de Claude et 3 de ceux de Gemini tombent dans ces trous, où Proust a peut-être écrit autre chose que ce que nous croyons.</p>
+      <p><strong>Un emprunt se discute.</strong> «&nbsp;Était liée au goût&nbsp;» est compté chez les deux LLM, alors que ces mots existent sur le brouillon, en partie barrés. Sans ce passage, Claude aurait 21 mots empruntés au lieu de 25, et Gemini 8 au lieu de 12.</p>
+    </div>
+    <div>
+      <p><strong>Un seul essai par modèle.</strong> Les LLM ont reçu la même consigne&nbsp;: transcrire le dernier état du texte, sans deviner, et écrire [?] à la place d’un mot illisible. Gemini a été interrogé par son API, Claude dans une session de travail. Les images sont des captures d’écran de Gallica, pas les fichiers haute définition.</p>
+      <p><strong>Claude est à la fois juge et partie.</strong> Il est l’un des modèles testés, il a fourni les lectures qui ont servi à établir la référence, et il a aidé à construire cette page.</p>
+      <p>Les lectures brutes, la référence et le code de calcul sont publics&nbsp;: <a href="https://github.com/misterned/Proust/tree/main/experiences/biscotte">voir les données sur GitHub</a>.</p>
+    </div>
+  </div>
+  <footer>
+    <p>Manuscrits&nbsp;: Marcel Proust, Cahier 25, NAF 16665, folios 5 et 6. Source&nbsp;: <a href="https://gallica.bnf.fr/ark:/12148/btv1b6000491w">gallica.bnf.fr / BnF</a>. Page non commerciale.</p>
+  </footer>
+</section>
 </body>
 </html>

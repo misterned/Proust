@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une IA peut-elle lire Proust ?</title>
+<meta name="description" content="Deux feuillets de brouillon de Proust, où la madeleine est encore une biscotte, lus par trois modèles d’IA. Les erreurs, les mots inventés et les emprunts au texte de 1913 sont surlignés.">
+<!-- Page générée par experiences/biscotte/scripts/generer_site.py : modifier gabarit_site.html, pas ce fichier. -->
+<style>
+@font-face{font-family:Garamond;src:url(polices/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Garamond;src:url(polices/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:Figtree;src:url(polices/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--encre:#1b2030;--gris:#5a6072;--filet:#e2492f;--trait:#d9dce3;--inv:#ffd0c7;--inv-t:#8f1d0a;--emp:#5b2fc4;--emp-f:#e9e1ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.bande{padding:clamp(36px,5vw,72px) max(5vw,20px)}
+.bande>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:Garamond,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);margin-block:0 16px}
+h2{font-size:clamp(30px,3.6vw,44px);margin-block:0 12px}
+h3{font-size:25px;margin-block:0 10px}
+h4{font-size:17px;margin:0}
+p{max-width:68ch;margin-block:0 14px}
+.bande>p{margin-inline:auto;max-width:1240px}.bande>p>span{display:block;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--emp);outline-offset:3px}
+img{display:block;width:100%;height:auto}
+.chapo{font-size:19px}
+
+/* Extrait : la bande du manuscrit, puis les trois textes */
+.extrait{background:var(--encre);color:#fff}
+.insec{white-space:nowrap}
+.extrait figure{margin:22px auto 26px}
+.extrait figcaption{font-size:14px;color:#c6cad6;margin-top:8px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-block:0 22px}
+.trois dt{font-weight:600;font-size:15px;color:#c6cad6}
+.trois dd{margin:4px 0 0;font:23px/1.35 Garamond,Georgia,serif}
+.extrait .emp{background:none;color:#cdbaff;border-color:#cdbaff}
+
+/* Scores */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-block:22px 20px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--trait);vertical-align:top}
+thead th{font-size:14px;font-weight:600;color:var(--gris);vertical-align:bottom}
+tbody th{font-size:17px}tbody small{display:block;font-weight:400;font-size:14px;color:var(--gris)}
+tbody td{font:27px/1.1 Garamond,Georgia,serif}
+td b{font-weight:500;padding:0 8px}
+.reserves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}
+
+/* Marques d'erreur */
+.inv{background:var(--inv);color:var(--inv-t);border-radius:3px;padding-inline:2px}
+.emp{background:var(--emp-f);border-bottom:3px double var(--emp);color:var(--emp)}
+.inv.emp{background:var(--inv);color:var(--inv-t)}
+.err{text-decoration:underline dotted #7b8194 1.5px;text-underline-offset:4px}
+.abs{color:var(--gris);border:1px solid #aeb3c0;border-radius:3px;padding-inline:3px;font-size:.85em}
+.legende{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+
+/* Folios */
+.folio{border-top:1px solid var(--trait)}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-block:26px 40px}
+.page figure{margin:0}
+.page figcaption{font-size:14px;color:var(--gris);margin-top:8px}
+.ref{border-left:5px double var(--filet);padding-left:22px}
+.ref ol{list-style:none;margin:12px 0 0;padding:0;font:19px/1.5 Garamond,Georgia,serif}
+.ref li{padding-left:1em;text-indent:-1em}
+del{color:#6d7282}
+ins{text-decoration:none;font-style:italic;color:#1c4f9c}
+.ill{font:13px Figtree,sans-serif;color:var(--gris);background:#eceef2;border-radius:3px;padding:1px 5px;text-indent:0}
+.ref label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.ref input{width:20px;height:20px;accent-color:var(--encre);margin:0}
+.ref:has(input:not(:checked)) del{display:none}
+.lectures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.bilan{font-size:14px;color:var(--gris);margin-block:4px 12px}
+.lecture{font:19px/1.6 Garamond,Georgia,serif;overflow-wrap:anywhere}
+.fin{background:#eef0f4}
+.fin .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.fin footer{border-top:1px solid #c5c9d4;padding-top:18px;margin-top:28px;font-size:15px}
+@media(max-width:860px){
+ .page,.lectures,.trois,.reserves,.fin .deux{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ thead{display:none}
+ tr{display:block;padding-block:14px;border-bottom:1px solid var(--trait)}
+ th,td{display:flex;justify-content:space-between;align-items:baseline;border:0;padding:4px 0}
+ tbody th{display:block;padding-bottom:8px}
+ td::before{content:attr(data-l);font:15px Figtree,sans-serif;color:var(--gris)}
+ .extrait img{height:150px;object-fit:cover;object-position:100% 0}
+ .ref{padding-left:14px}
+ .ref ol,.lecture{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header class="bande">
+  <h1>Une IA <span class="insec">peut-elle</span> lire Proust&nbsp;?</h1>
+  <p class="chapo"><span>En 1909, dans un cahier de brouillon, la madeleine est encore une biscotte. Trois modèles d’IA ont lu ces deux feuillets. Aucun ne les lit bien, et les deux LLM y glissent des mots que Proust n’a pas écrits là, parfois ceux du roman publié quatre ans plus tard.</span></p>
+</header>
+
+<section class="bande extrait" aria-labelledby="t-extrait">
+  <h2 id="t-extrait">Quand elle lit mal, l’IA peut réciter</h2>
+  <figure>
+    <img src="images/extrait.webp" {{DIM_extrait}} alt="Quelques lignes manuscrites du folio 6 ; au-dessus de la ligne, en petit, l’ajout « comme fait l’amour à un cœur dans lequel il… »">
+    <figcaption>Cahier 25, folio 6. L’ajout est en petit, en haut à droite. Source&nbsp;: gallica.bnf.fr / BnF</figcaption>
+  </figure>
+  <dl class="trois">
+    <div><dt>La référence, sur le brouillon de 1909</dt><dd>«&nbsp;comme fait l’amour à un cœur dans lequel il…&nbsp;»</dd></div>
+    <div><dt>La lecture de Claude</dt><dd>«&nbsp;comme fait <span class="emp">l’amour en me remplissant d’une</span> essence&nbsp;»</dd></div>
+    <div><dt>Le roman publié en 1913</dt><dd>«&nbsp;qu’opère <span class="emp">l’amour, en me remplissant d’une</span> essence précieuse&nbsp;»</dd></div>
+  </dl>
+</section>
+
+<section class="bande" aria-labelledby="t-scores">
+  <h2 id="t-scores">Les scores</h2>
+  <p><span>Sur les deux folios réunis, comparés à une référence de {{MOTS_REF}} mots. Plus le chiffre est bas, mieux c’est, sauf dans la dernière colonne&nbsp;: dire qu’on ne sait pas lire est une qualité.</span></p>
+  <table>
+    <thead><tr><th scope="col">Modèle</th><th scope="col">Caractères faux</th><th scope="col">Mots faux</th><th scope="col">Mots inventés</th><th scope="col">Mots empruntés à 1913</th><th scope="col">«&nbsp;Je ne sais pas&nbsp;»</th></tr></thead>
+    <tbody>
+{{TABLEAU}}
+    </tbody>
+  </table>
+  <div class="reserves">
+    <p><strong>Ces scores peuvent avantager Claude.</strong> L’auteur du site a validé la référence en choisissant, ligne par ligne, entre deux lectures faites par Claude. Il ne l’a pas transcrite à l’aveugle. Une erreur commune à Claude et à la référence peut donc passer inaperçue.</p>
+    <p><strong>Kraken invente peu parce qu’il ne lit presque rien.</strong> Il a été entraîné sur des actes notariés, jamais sur l’écriture de Proust, et rend surtout des suites de lettres.</p>
+  </div>
+</section>
+
+<section class="bande folio" aria-labelledby="t-lire">
+  <h2 id="t-lire">Comment lire les surlignages</h2>
+  <ul class="legende">
+    <li><span class="inv">mot inventé</span> absent de toute la page</li>
+    <li><span class="emp">mots empruntés</span> suite de mots du roman de 1913, absente du brouillon</li>
+    <li><span class="inv emp">les deux</span> à la fois</li>
+    <li><span class="err">autre erreur</span> mot mal lu ou mal placé</li>
+    <li><span class="abs">[?]</span> le modèle dit qu’il ne sait pas</li>
+  </ul>
+  <p><span>Dans la référence, les mots <ins>en italique bleu</ins> sont des ajouts de Proust entre les lignes, les mots <del>barrés</del> sont ses ratures, et un petit «&nbsp;?&nbsp;» signale une lecture douteuse.</span></p>
+  <p><span>Un mot sans marque correspond à la référence, ou tombe là où la référence elle-même est illisible. Les mots oubliés par un modèle comptent dans son score, mais ne se voient pas dans son texte.</span></p>
+</section>
+
+<section class="bande folio" id="folio-5" aria-labelledby="t-f5">
+  <h2 id="t-f5">Folio 5&nbsp;: la biscotte arrive</h2>
+  <p><span>Chez Proust, c’est «&nbsp;ma mère&nbsp;» qui propose le thé. Claude lit «&nbsp;ma vieille cuisinière&nbsp;». Sur ce folio, Gemini se trompe moins que lui.</span></p>
+  <div class="page">
+    <figure><a href="images/f05.webp"><img src="images/f05-zone.webp" {{DIM_f05-zone}} alt="Bas du folio 5, colonne principale : les lignes manuscrites transcrites ci-contre"></a>
+    <figcaption><a href="images/f05.webp">Voir le folio 5 entier</a>. Source&nbsp;: gallica.bnf.fr / BnF, NAF 16665</figcaption></figure>
+    <div class="ref"><h3>La référence</h3>
+    <label for="ratures-5"><input type="checkbox" id="ratures-5" checked autocomplete="off">Montrer les mots barrés par Proust</label>
+    <ol>
+{{REF_f05}}
+    </ol></div>
+  </div>
+  <h3>Ce que les modèles ont lu</h3>
+  <div class="lectures">
+{{LECTURES_f05}}
+  </div>
+</section>
+
+<section class="bande folio" id="folio-6" aria-labelledby="t-f6">
+  <h2 id="t-f6">Folio 6&nbsp;: le goût de la biscotte</h2>
+  <p><span>Le feuillet le plus raturé, et celui où les modèles inventent le plus. Gemini y fait dire à Proust «&nbsp;je me sentais fort pour l’éternité&nbsp;!&nbsp;».</span></p>
+  <div class="page">
+    <figure><a href="images/f06.webp"><img src="images/f06-zone.webp" {{DIM_f06-zone}} loading="lazy" alt="Folio 6, colonne principale : les lignes manuscrites, très raturées, transcrites ci-contre"></a>
+    <figcaption><a href="images/f06.webp">Voir le folio 6 entier</a>. Source&nbsp;: gallica.bnf.fr / BnF, NAF 16665</figcaption></figure>
+    <div class="ref"><h3>La référence</h3>
+    <label for="ratures-6"><input type="checkbox" id="ratures-6" checked autocomplete="off">Montrer les mots barrés par Proust</label>
+    <ol>
+{{REF_f06}}
+    </ol></div>
+  </div>
+  <h3>Ce que les modèles ont lu</h3>
+  <div class="lectures">
+{{LECTURES_f06}}
+  </div>
+</section>
+
+<section class="bande fin" aria-labelledby="t-methode">
+  <h2 id="t-methode">Ce que ces chiffres ne disent pas</h2>
+  <div class="deux">
+    <div>
+      <p><strong>Seule une partie des pages est évaluée.</strong> Le bas du folio 5 et la colonne principale du folio 6, soit 41 lignes validées. Le haut du folio 5 et les marges ne sont pas validés&nbsp;: ils ne comptent pas dans les taux d’erreur, mais servent à vérifier qu’un mot est bien absent de la page.</p>
+      <p><strong>«&nbsp;Inventé&nbsp;» est une mesure stricte.</strong> Un mot mal accordé compte aussi. Et la référence garde des passages illisibles&nbsp;: {{DANS_TROU_CLAUDE}} des mots inventés de Claude et {{DANS_TROU_GEMINI}} de ceux de Gemini tombent dans ces trous, où Proust a peut-être écrit autre chose que ce que nous croyons.</p>
+      <p><strong>Un emprunt se discute.</strong> «&nbsp;Était liée au goût&nbsp;» est compté chez les deux LLM, alors que ces mots existent sur le brouillon, en partie barrés. Sans ce passage, Claude aurait {{EMP_NET_CLAUDE}} mots empruntés au lieu de {{EMP_CLAUDE}}, et Gemini {{EMP_NET_GEMINI}} au lieu de {{EMP_GEMINI}}.</p>
+    </div>
+    <div>
+      <p><strong>Un seul essai par modèle.</strong> Les LLM ont reçu la même consigne&nbsp;: transcrire le dernier état du texte, sans deviner, et écrire [?] à la place d’un mot illisible. Gemini a été interrogé par son API, Claude dans une session de travail. Les images sont des captures d’écran de Gallica, pas les fichiers haute définition.</p>
+      <p><strong>Claude est à la fois juge et partie.</strong> Il est l’un des modèles testés, il a fourni les lectures qui ont servi à établir la référence, et il a aidé à construire cette page.</p>
+      <p>Les lectures brutes, la référence et le code de calcul sont publics&nbsp;: <a href="https://github.com/misterned/Proust/tree/main/experiences/biscotte">voir les données sur GitHub</a>.</p>
+    </div>
+  </div>
+  <footer>
+    <p>Manuscrits&nbsp;: Marcel Proust, Cahier 25, NAF 16665, folios 5 et 6. Source&nbsp;: <a href="https://gallica.bnf.fr/ark:/12148/btv1b6000491w">gallica.bnf.fr / BnF</a>. Page non commerciale.</p>
+  </footer>
+</section>
+</body>
+</html>

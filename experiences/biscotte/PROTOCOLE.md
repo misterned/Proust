@@ -37,9 +37,10 @@ python scripts/decouper_zones.py images/folios images/zones         # zone soumi
 python scripts/lancer_htr_kraken.py images/folios lectaurep_base.mlmodel sorties/htr-kraken-lectaurep.txt
 python scripts/lancer_llm.py gemini gemini-3.8-flash sorties/gemini-3.8-flash.txt  # clé : GEMINI_API_KEY
 python scripts/scorer.py reference/reference.md reference/texte-1913.txt sorties resultats
+python scripts/generer_site.py . ../../site                         # page publiée (site/index.html et images)
 ```
 
-Quand la référence est corrigée, il suffit de remplacer `reference/reference.md` (mêmes conventions : `~~barré~~`, `{ajout}`, `[marge : …]`, `[?]`, `[illisible]`) et de relancer la dernière commande.
+Quand la référence est corrigée, il suffit de remplacer `reference/reference.md` (mêmes conventions : `~~barré~~`, `{ajout}`, `[marge : …]`, `[?]`, `[illisible]`) et de relancer les deux dernières commandes.
 
 ## Limites à garder en tête
 

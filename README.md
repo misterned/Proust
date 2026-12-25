@@ -2,7 +2,8 @@
 
 Comparaison de transcriptions de brouillons de Proust (référence, HTR, LLM multimodal).
 
-- `site/` : le site statique publié.
+- `site/` : le site statique publié. `index.html` et `images/` sont générés par `experiences/biscotte/scripts/generer_site.py` : modifier `gabarit_site.html`, pas le résultat.
+- `experiences/biscotte/` : données, lectures des modèles et calcul des scores (voir `PROTOCOLE.md`).
 - `.github/workflows/azure-static-web-apps.yml` : déploiement automatique vers Azure Static Web Apps à chaque push sur `main`, avec un environnement de prévisualisation par pull request.
 
 ## Réglage côté Azure (une seule fois)
