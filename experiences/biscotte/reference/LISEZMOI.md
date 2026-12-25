@@ -1,2 +1,2 @@
-- `reference.md` : référence **provisoire** (première lecture de Claude, non vérifiée). À remplacer par la version corrigée par Stéphane, en gardant les mêmes conventions.
+- `reference.md` : référence dont Stéphane a validé les 41 lignes évaluées le 25 décembre 2026, à partir de deux lectures de Claude. Le haut du f. 5 et les marges restent une première lecture non vérifiée.
 - `texte-1913.txt` : *Du côté de chez Swann* (1913), du « Je trouve très raisonnable la croyance celtique… » à « …que seul il peut réaliser, puis faire entrer dans sa lumière. » Domaine public. Sert uniquement à repérer les emprunts au texte publié.

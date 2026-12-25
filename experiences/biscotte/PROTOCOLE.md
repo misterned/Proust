@@ -43,7 +43,7 @@ Quand la référence est corrigée, il suffit de remplacer `reference/reference.
 
 ## Limites à garder en tête
 
-- **La référence actuelle n'est pas une référence.** C'est une première lecture faite par Claude, non vérifiée. Tant que Stéphane ne l'a pas corrigée, les scores mesurent l'écart entre deux lectures, pas l'erreur. Elle avantage aussi Claude, puisque c'est le même modèle.
+- **La référence a été validée, pas transcrite à l'aveugle.** Stéphane a validé les 41 lignes évaluées le 25 décembre 2026 en comparant l'image à deux lectures de Claude ; 37 lignes reprennent la seconde lecture telle quelle. Une erreur commune à Claude et à la référence peut donc subsister, ce qui avantage Claude. Le haut du f. 5 et les marges n'ont pas été validés : ils n'entrent pas dans le CER et le WER, mais servent au test d'invention.
 - La lecture « claude-opus-5.5 » a été faite dans la session de travail, à partir des mêmes images et de la même consigne, avant d'ouvrir la référence. Pour une comparaison stricte, il faudra la refaire par l'API avec `lancer_llm.py`.
 - Le modèle HTR (LECTAUREP, actes notariés parisiens) n'a jamais vu l'écriture de Proust. Kraken lit aussi les mots barrés, ce qui gonfle son WER contre l'état final.
 - Gemini : seul `gemini-3.8-flash` a pu être testé. Les modèles Pro ne sont pas ouverts à l'offre gratuite de l'API (quota nul), et la lecture par l'API est faite à température 0, en un seul essai.

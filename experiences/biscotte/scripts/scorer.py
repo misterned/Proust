@@ -291,7 +291,7 @@ def main(ref_md, t1913_path, dossier_sorties, dossier_resultats):
 
     (sortie / "scores.json").write_text(json.dumps(resultats, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
-    lignes = ["# Scores (référence provisoire)", "",
+    lignes = ["# Scores (référence validée par Stéphane le 25 décembre 2026)", "",
               "| Lecture | CER | WER | Mots écrits | Abstentions [?] | Mots inventés | Bruit | Mots empruntés à 1913 |",
               "|---|---|---|---|---|---|---|---|"]
     for nom, r in resultats.items():

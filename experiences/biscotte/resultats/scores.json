@@ -1,33 +1,31 @@
 {
  "claude-opus-5.5": {
   "total": {
-   "mots_reference": 286,
-   "erreurs_mots": 87,
-   "caracteres_reference": 1182,
-   "erreurs_caracteres": 376,
+   "mots_reference": 326,
+   "erreurs_mots": 123,
+   "caracteres_reference": 1371,
+   "erreurs_caracteres": 541,
    "abstentions": 18,
    "mots_modele": 279,
-   "mots_inventes": 21,
+   "mots_inventes": 14,
    "non_mots": 3,
-   "mots_empruntes_1913": 18,
-   "WER": 0.304,
-   "CER": 0.318
+   "mots_empruntes_1913": 25,
+   "WER": 0.377,
+   "CER": 0.395
   },
   "folios": {
    "f05": {
-    "mots_reference": 93,
-    "erreurs_mots": 33,
-    "caracteres_reference": 348,
-    "erreurs_caracteres": 154,
+    "mots_reference": 98,
+    "erreurs_mots": 41,
+    "caracteres_reference": 403,
+    "erreurs_caracteres": 191,
     "abstentions": 9,
     "mots_modele": 81,
-    "mots_inventes": 6,
+    "mots_inventes": 4,
     "liste_inventes": [
      "vieille",
      "cuisinière",
-     "aussi",
      "aime",
-     "lire",
      "tremper"
     ],
     "non_mots": 3,
@@ -106,12 +104,12 @@
      ],
      [
       "sub",
-      "le",
+      "cette",
       "<?>"
      ],
      [
       "sub",
-      "théâtre",
+      "heure",
       "attenances"
      ],
      [
@@ -120,13 +118,13 @@
       "et"
      ],
      [
-      "ok",
-      "le",
+      "sub",
+      "ce",
       "le"
      ],
      [
-      "sub",
-      "drame",
+      "ok",
+      "théâtre",
       "théâtre"
      ],
      [
@@ -210,14 +208,59 @@
       "rentrais"
      ],
      [
-      "sub",
+      "del",
       "des",
+      ""
+     ],
+     [
+      "del",
+      "dernières",
+      ""
+     ],
+     [
+      "sub",
+      "triste",
       "<?>"
      ],
      [
-      "ill",
-      "<ill>",
-      "des années ma"
+      "sub",
+      "dégoûté",
+      "des"
+     ],
+     [
+      "sub",
+      "de",
+      "années"
+     ],
+     [
+      "ok",
+      "ma",
+      "ma"
+     ],
+     [
+      "del",
+      "médiocrité",
+      ""
+     ],
+     [
+      "del",
+      "et",
+      ""
+     ],
+     [
+      "del",
+      "de",
+      ""
+     ],
+     [
+      "del",
+      "la",
+      ""
+     ],
+     [
+      "del",
+      "médiocrité",
+      ""
      ],
      [
       "sub",
@@ -265,61 +308,6 @@
       "thé"
      ],
      [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "voyant",
-      ""
-     ],
-     [
-      "del",
-      "que",
-      ""
-     ],
-     [
-      "del",
-      "j'",
-      ""
-     ],
-     [
-      "del",
-      "avais",
-      ""
-     ],
-     [
-      "del",
-      "froid",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "et",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "me",
-      ""
-     ],
-     [
-      "del",
-      "ravisai",
-      ""
-     ],
-     [
       "ok",
       "dont",
       "dont"
@@ -355,11 +343,6 @@
       "m'"
      ],
      [
-      "del",
-      "en",
-      ""
-     ],
-     [
       "ok",
       "apporta",
       "apporta"
@@ -370,8 +353,8 @@
       "aussi"
      ],
      [
-      "ok",
-      "ce",
+      "sub",
+      "sans",
       "ce"
      ],
      [
@@ -380,28 +363,23 @@
       "que"
      ],
      [
-      "del",
-      "j'",
-      ""
-     ],
-     [
       "sub",
-      "y",
+      "j'",
       "je"
      ],
      [
       "sub",
-      "trouve",
+      "y",
       "n'"
      ],
      [
       "sub",
-      "d'",
+      "fisse",
       "aime"
      ],
      [
       "sub",
-      "abord",
+      "attention",
       "<?>"
      ],
      [
@@ -415,8 +393,8 @@
       "je"
      ],
      [
-      "ok",
-      "n'",
+      "sub",
+      "m'",
       "n'"
      ],
      [
@@ -425,8 +403,8 @@
       "étais"
      ],
      [
-      "ok",
-      "pas",
+      "sub",
+      "mis",
       "pas"
      ],
      [
@@ -436,12 +414,12 @@
      ],
      [
       "del",
-      "à",
+      "de",
       ""
      ],
      [
       "sub",
-      "fait",
+      "suite",
       "<?>"
      ],
      [
@@ -450,13 +428,8 @@
       "à"
      ],
      [
-      "del",
-      "l'",
-      ""
-     ],
-     [
-      "sub",
-      "aise",
+      "ok",
+      "lire",
       "lire"
      ],
      [
@@ -470,53 +443,68 @@
       "biscottes"
      ],
      [
-      "ok",
-      "je",
+      "del",
+      "j'",
+      ""
+     ],
+     [
+      "del",
+      "en",
+      ""
+     ],
+     [
+      "del",
+      "pris",
+      ""
+     ],
+     [
+      "ill",
+      "<ill>",
       "je"
      ],
      [
       "sub",
-      "pris",
+      "une",
       "fis"
      ],
      [
-      "sub",
-      "ou",
+      "ok",
+      "machinalement",
       "machinalement"
      ],
      [
+      "del",
+      "la",
+      ""
+     ],
+     [
       "sub",
-      "une",
+      "trempai",
       "<?>"
      ],
      [
       "sub",
-      "machinalement",
+      "et",
       "tremper"
      ],
      [
-      "ok",
-      "la",
+      "sub",
+      "maman",
       "la"
      ],
      [
       "ill",
       "<ill>",
-      "biscotte <?>"
+      "biscotte <?> et"
      ],
      [
-      "ok",
-      "et",
-      "et"
-     ],
-     [
-      "ill",
-      "<ill>",
+      "sub",
+      "m'",
       "<?>"
      ],
      [
       "sub",
-      "apporté",
+      "apporta",
       "j'"
      ],
      [
@@ -525,9 +513,19 @@
       "apportai"
      ],
      [
-      "ill",
-      "<ill>",
-      "à ma bouche"
+      "sub",
+      "tasse",
+      "à"
+     ],
+     [
+      "sub",
+      "brûlante",
+      "ma"
+     ],
+     [
+      "sub",
+      "avec",
+      "bouche"
      ],
      [
       "sub",
@@ -540,39 +538,37 @@
       "<?>"
      ]
     ],
-    "WER": 0.355,
-    "CER": 0.443
+    "WER": 0.418,
+    "CER": 0.474
    },
    "f06": {
-    "mots_reference": 193,
-    "erreurs_mots": 54,
-    "caracteres_reference": 834,
-    "erreurs_caracteres": 222,
+    "mots_reference": 228,
+    "erreurs_mots": 82,
+    "caracteres_reference": 968,
+    "erreurs_caracteres": 350,
     "abstentions": 9,
     "mots_modele": 198,
-    "mots_inventes": 15,
+    "mots_inventes": 10,
     "liste_inventes": [
      "portion",
-     "tressaillis",
+     "vicissitudes",
+     "remplissant",
      "demandais",
      "triomphait",
-     "triste",
-     "grave",
      "incertitude",
-     "chercheur",
-     "pays",
-     "obscur",
+     "seul",
      "doit",
-     "bagage",
      "servira",
-     "face",
-     "lui-même"
+     "face"
     ],
     "non_mots": 0,
     "liste_non_mots": [],
-    "mots_empruntes_1913": 18,
+    "mots_empruntes_1913": 25,
     "passages_empruntes_1913": [
-     "le pays obscur où il doit chercher et où son bagage ne lui",
+     "les vicissitudes de la",
+     "l' amour en me remplissant d' une",
+     "était liée au goût",
+     "où il doit chercher et",
      "il est en face de"
     ],
     "alignement": [
@@ -628,12 +624,12 @@
      ],
      [
       "sub",
-      "portai",
+      "mis",
       "<?>"
      ],
      [
-      "ok",
-      "à",
+      "sub",
+      "dans",
       "à"
      ],
      [
@@ -662,8 +658,8 @@
       "temps"
      ],
      [
-      "ok",
-      "qu'",
+      "ins",
+      "",
       "qu'"
      ],
      [
@@ -712,9 +708,19 @@
       "même"
      ],
      [
-      "ill",
-      "<ill>",
-      "je tressaillis"
+      "ok",
+      "je",
+      "je"
+     ],
+     [
+      "ok",
+      "tressaillis",
+      "tressaillis"
+     ],
+     [
+      "del",
+      "attentif",
+      ""
      ],
      [
       "sub",
@@ -757,14 +763,19 @@
       "qui"
      ],
      [
-      "ok",
-      "s'",
+      "sub",
+      "n'",
       "s'"
      ],
      [
       "ok",
       "était",
       "était"
+     ],
+     [
+      "del",
+      "pas",
+      ""
      ],
      [
       "ok",
@@ -802,39 +813,94 @@
       "cause"
      ],
      [
-      "ill",
-      "<ill>",
-      "<?> <?> encore"
+      "del",
+      "il",
+      ""
      ],
      [
-      "ins",
-      "",
-      "une"
-     ],
-     [
-      "ins",
-      "",
-      "<?>"
-     ],
-     [
-      "ins",
-      "",
-      "<?>"
-     ],
-     [
-      "ins",
-      "",
-      "d'"
+      "del",
+      "m'",
+      ""
      ],
      [
       "sub",
-      "amour",
+      "avait",
+      "<?>"
+     ],
+     [
+      "sub",
+      "remplis",
+      "<?>"
+     ],
+     [
+      "sub",
+      "d'",
+      "encore"
+     ],
+     [
+      "ok",
+      "une",
       "une"
+     ],
+     [
+      "del",
+      "essence",
+      ""
      ],
      [
       "ill",
       "<ill>",
-      "essence précieuse cette"
+      "<?> <?>"
+     ],
+     [
+      "ok",
+      "d'",
+      "d'"
+     ],
+     [
+      "ok",
+      "une",
+      "une"
+     ],
+     [
+      "ok",
+      "essence",
+      "essence"
+     ],
+     [
+      "ok",
+      "précieuse",
+      "précieuse"
+     ],
+     [
+      "del",
+      "comme",
+      ""
+     ],
+     [
+      "ill",
+      "<ill>",
+      ""
+     ],
+     [
+      "del",
+      "l'",
+      ""
+     ],
+     [
+      "del",
+      "amour",
+      ""
+     ],
+     [
+      "del",
+      "est",
+      ""
+     ],
+     [
+      "ill",
+      "<ill>",
+      "cette"
      ],
      [
       "sub",
@@ -857,18 +923,18 @@
       "les"
      ],
      [
-      "ok",
-      "vicissitudes",
+      "sub",
+      "contingences",
       "vicissitudes"
      ],
      [
-      "ins",
-      "",
+      "ok",
+      "de",
       "de"
      ],
      [
-      "ins",
-      "",
+      "ok",
+      "la",
       "la"
      ],
      [
@@ -937,43 +1003,48 @@
       "amour"
      ],
      [
-      "ok",
-      "en",
-      "en"
+      "del",
+      "à",
+      ""
      ],
      [
-      "ok",
-      "me",
-      "me"
+      "del",
+      "un",
+      ""
      ],
      [
-      "ok",
-      "remplissant",
-      "remplissant"
-     ],
-     [
-      "ok",
-      "d'",
-      "d'"
-     ],
-     [
-      "ok",
-      "une",
-      "une"
-     ],
-     [
-      "ok",
-      "essence",
-      "essence"
-     ],
-     [
-      "ins",
-      "",
-      "ou"
+      "del",
+      "coeur",
+      ""
      ],
      [
       "sub",
-      "précieuse",
+      "dans",
+      "en"
+     ],
+     [
+      "sub",
+      "lequel",
+      "me"
+     ],
+     [
+      "sub",
+      "il",
+      "remplissant"
+     ],
+     [
+      "ill",
+      "<ill>",
+      "d' une essence"
+     ],
+     [
+      "ok",
+      "ou",
+      "ou"
+     ],
+     [
+      "ok",
+      "plutôt",
       "plutôt"
      ],
      [
@@ -1042,13 +1113,13 @@
       "me"
      ],
      [
-      "ok",
-      "sentais",
+      "sub",
+      "plus",
       "sentais"
      ],
      [
-      "ok",
-      "plus",
+      "sub",
+      "senti",
       "plus"
      ],
      [
@@ -1067,38 +1138,23 @@
       "mortel"
      ],
      [
-      "del",
-      "d'",
-      ""
-     ],
-     [
-      "del",
-      "où",
-      ""
-     ],
-     [
-      "del",
-      "avait",
+      "ill",
+      "<ill>",
       ""
      ],
      [
       "sub",
-      "pu",
+      "de",
       "je"
      ],
      [
-      "ok",
-      "me",
+      "sub",
+      "l'",
       "me"
      ],
      [
-      "del",
-      "venir",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
+      "sub",
+      "être",
       "demandais"
      ],
      [
@@ -1112,18 +1168,18 @@
       "où"
      ],
      [
-      "ok",
-      "m'",
+      "ins",
+      "",
       "m'"
      ],
      [
-      "ok",
-      "était",
+      "sub",
+      "me",
       "était"
      ],
      [
-      "ok",
-      "venue",
+      "sub",
+      "venait",
       "venue"
      ],
      [
@@ -1137,11 +1193,6 @@
       "félicité"
      ],
      [
-      "ok",
-      "cette",
-      "cette"
-     ],
-     [
       "del",
       "qui",
       ""
@@ -1149,6 +1200,11 @@
      [
       "ill",
       "<ill>",
+      "cette"
+     ],
+     [
+      "sub",
+      "loin",
       "<?>"
      ],
      [
@@ -1177,13 +1233,13 @@
       "ennui"
      ],
      [
-      "ok",
-      "et",
+      "ins",
+      "",
       "et"
      ],
      [
-      "sub",
-      "des",
+      "ok",
+      "les",
       "les"
      ],
      [
@@ -1212,19 +1268,14 @@
       "la"
      ],
      [
-      "sub",
-      "petite",
+      "ok",
+      "triste",
       "triste"
      ],
      [
       "ok",
       "journée",
       "journée"
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
      ],
      [
       "ok",
@@ -1252,38 +1303,8 @@
       "sentais"
      ],
      [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
       "del",
-      "qu'",
-      ""
-     ],
-     [
-      "del",
-      "elle",
-      ""
-     ],
-     [
-      "del",
-      "était",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "en",
-      ""
-     ],
-     [
-      "del",
-      "moi",
+      "bien",
       ""
      ],
      [
@@ -1297,13 +1318,53 @@
       "elle"
      ],
      [
+      "del",
+      "liée",
+      ""
+     ],
+     [
+      "del",
+      "s'",
+      ""
+     ],
+     [
       "ok",
       "était",
       "était"
      ],
      [
-      "ok",
-      "liée",
+      "del",
+      "alliée",
+      ""
+     ],
+     [
+      "del",
+      "en",
+      ""
+     ],
+     [
+      "del",
+      "moi",
+      ""
+     ],
+     [
+      "del",
+      "au",
+      ""
+     ],
+     [
+      "del",
+      "moment",
+      ""
+     ],
+     [
+      "del",
+      "où",
+      ""
+     ],
+     [
+      "sub",
+      "la",
       "liée"
      ],
      [
@@ -1362,11 +1423,6 @@
       "dépassait"
      ],
      [
-      "del",
-      "excédait",
-      ""
-     ],
-     [
       "ok",
       "infiniment",
       "infiniment"
@@ -1377,9 +1433,9 @@
       "qu'"
      ],
      [
-      "ok",
+      "del",
       "était-elle",
-      "était-elle"
+      ""
      ],
      [
       "del",
@@ -1392,8 +1448,13 @@
       ""
      ],
      [
+      "ok",
+      "était-elle",
+      "était-elle"
+     ],
+     [
       "del",
-      "venait-elle",
+      "venue",
       ""
      ],
      [
@@ -1452,49 +1513,99 @@
       "est"
      ],
      [
-      "ok",
-      "le",
-      "le"
-     ],
-     [
-      "ok",
-      "seul",
-      "seul"
-     ],
-     [
-      "ok",
-      "qui",
-      "qui"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "cherche à la"
-     ],
-     [
-      "sub",
-      "incertaine",
-      "fois"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "le chercheur et"
-     ],
-     [
-      "ok",
-      "le",
-      "le"
+      "del",
+      "là",
+      ""
      ],
      [
       "del",
-      "seul",
+      "qui",
+      ""
+     ],
+     [
+      "del",
+      "minute",
+      ""
+     ],
+     [
+      "del",
+      "incertaine",
       ""
      ],
      [
       "ill",
       "<ill>",
-      "pays obscur où"
+      "le seul"
+     ],
+     [
+      "sub",
+      "se",
+      "qui"
+     ],
+     [
+      "sub",
+      "sent",
+      "cherche"
+     ],
+     [
+      "sub",
+      "dépassé",
+      "à"
+     ],
+     [
+      "sub",
+      "par",
+      "la"
+     ],
+     [
+      "sub",
+      "lui-même",
+      "fois"
+     ],
+     [
+      "ok",
+      "le",
+      "le"
+     ],
+     [
+      "ok",
+      "chercheur",
+      "chercheur"
+     ],
+     [
+      "del",
+      "il",
+      ""
+     ],
+     [
+      "del",
+      "est",
+      ""
+     ],
+     [
+      "sub",
+      "aussi",
+      "et"
+     ],
+     [
+      "ok",
+      "le",
+      "le"
+     ],
+     [
+      "ok",
+      "pays",
+      "pays"
+     ],
+     [
+      "ok",
+      "obscur",
+      "obscur"
+     ],
+     [
+      "ok",
+      "où",
+      "où"
      ],
      [
       "ok",
@@ -1503,12 +1614,12 @@
      ],
      [
       "del",
-      "est",
+      "lui",
       ""
      ],
      [
-      "ill",
-      "<ill>",
+      "sub",
+      "faut",
       "doit"
      ],
      [
@@ -1522,39 +1633,49 @@
       "et"
      ],
      [
-      "ins",
-      "",
+      "ok",
+      "où",
       "où"
      ],
      [
-      "sub",
-      "ce",
+      "ok",
+      "son",
       "son"
      ],
      [
-      "sub",
-      "n'",
+      "ok",
+      "bagage",
       "bagage"
      ],
      [
-      "sub",
-      "est",
+      "ok",
+      "ne",
       "ne"
      ],
      [
-      "sub",
-      "pas",
+      "ok",
+      "lui",
       "lui"
      ],
      [
       "sub",
-      "seulement",
+      "servait",
       "servira"
      ],
      [
-      "ill",
-      "<ill>",
-      "de rien il"
+      "ok",
+      "de",
+      "de"
+     ],
+     [
+      "ok",
+      "rien",
+      "rien"
+     ],
+     [
+      "ins",
+      "",
+      "il"
      ],
      [
       "ok",
@@ -1667,45 +1788,42 @@
       "lui"
      ]
     ],
-    "WER": 0.28,
-    "CER": 0.266
+    "WER": 0.36,
+    "CER": 0.362
    }
   }
  },
  "gemini-3.8-flash": {
   "total": {
-   "mots_reference": 286,
-   "erreurs_mots": 131,
-   "caracteres_reference": 1182,
-   "erreurs_caracteres": 565,
+   "mots_reference": 326,
+   "erreurs_mots": 153,
+   "caracteres_reference": 1371,
+   "erreurs_caracteres": 632,
    "abstentions": 5,
    "mots_modele": 305,
-   "mots_inventes": 27,
-   "non_mots": 7,
-   "mots_empruntes_1913": 6,
-   "WER": 0.458,
-   "CER": 0.478
+   "mots_inventes": 22,
+   "non_mots": 6,
+   "mots_empruntes_1913": 12,
+   "WER": 0.469,
+   "CER": 0.461
   },
   "folios": {
    "f05": {
-    "mots_reference": 93,
-    "erreurs_mots": 33,
-    "caracteres_reference": 348,
-    "erreurs_caracteres": 138,
+    "mots_reference": 98,
+    "erreurs_mots": 31,
+    "caracteres_reference": 403,
+    "erreurs_caracteres": 141,
     "abstentions": 4,
     "mots_modele": 84,
-    "mots_inventes": 6,
+    "mots_inventes": 4,
     "liste_inventes": [
      "voulant",
-     "sans",
-     "attention",
      "diète",
      "trouvant",
      "bête"
     ],
-    "non_mots": 2,
+    "non_mots": 1,
     "liste_non_mots": [
-     "fisse",
      "fis"
     ],
     "mots_empruntes_1913": 0,
@@ -1777,13 +1895,13 @@
       "pas"
      ],
      [
-      "sub",
-      "le",
+      "ok",
+      "cette",
       "cette"
      ],
      [
-      "sub",
-      "théâtre",
+      "ok",
+      "heure",
       "heure"
      ],
      [
@@ -1792,13 +1910,13 @@
       "et"
      ],
      [
-      "sub",
-      "le",
+      "ok",
+      "ce",
       "ce"
      ],
      [
-      "sub",
-      "drame",
+      "ok",
+      "théâtre",
       "théâtre"
      ],
      [
@@ -1887,8 +2005,53 @@
       ""
      ],
      [
-      "ill",
-      "<ill>",
+      "del",
+      "dernières",
+      ""
+     ],
+     [
+      "del",
+      "triste",
+      ""
+     ],
+     [
+      "del",
+      "dégoûté",
+      ""
+     ],
+     [
+      "del",
+      "de",
+      ""
+     ],
+     [
+      "del",
+      "ma",
+      ""
+     ],
+     [
+      "del",
+      "médiocrité",
+      ""
+     ],
+     [
+      "del",
+      "et",
+      ""
+     ],
+     [
+      "del",
+      "de",
+      ""
+     ],
+     [
+      "del",
+      "la",
+      ""
+     ],
+     [
+      "sub",
+      "médiocrité",
       "glacé"
      ],
      [
@@ -1937,61 +2100,6 @@
       "thé"
      ],
      [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "voyant",
-      ""
-     ],
-     [
-      "del",
-      "que",
-      ""
-     ],
-     [
-      "del",
-      "j'",
-      ""
-     ],
-     [
-      "del",
-      "avais",
-      ""
-     ],
-     [
-      "del",
-      "froid",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "et",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "me",
-      ""
-     ],
-     [
-      "del",
-      "ravisai",
-      ""
-     ],
-     [
       "ok",
       "dont",
       "dont"
@@ -2027,11 +2135,6 @@
       "m'"
      ],
      [
-      "del",
-      "en",
-      ""
-     ],
-     [
       "ok",
       "apporta",
       "apporta"
@@ -2042,8 +2145,8 @@
       "avec"
      ],
      [
-      "sub",
-      "ce",
+      "ok",
+      "sans",
       "sans"
      ],
      [
@@ -2062,18 +2165,13 @@
       "y"
      ],
      [
-      "del",
-      "trouve",
-      ""
-     ],
-     [
-      "sub",
-      "d'",
+      "ok",
+      "fisse",
       "fisse"
      ],
      [
-      "sub",
-      "abord",
+      "ok",
+      "attention",
       "attention"
      ],
      [
@@ -2087,8 +2185,8 @@
       "je"
      ],
      [
-      "ok",
-      "n'",
+      "sub",
+      "m'",
       "n'"
      ],
      [
@@ -2097,8 +2195,8 @@
       "étais"
      ],
      [
-      "ok",
-      "pas",
+      "sub",
+      "mis",
       "pas"
      ],
      [
@@ -2107,13 +2205,13 @@
       "tout"
      ],
      [
-      "ok",
-      "à",
+      "sub",
+      "de",
       "à"
      ],
      [
-      "ok",
-      "fait",
+      "sub",
+      "suite",
       "fait"
      ],
      [
@@ -2122,59 +2220,69 @@
       "à"
      ],
      [
-      "del",
-      "l'",
-      ""
-     ],
-     [
-      "del",
-      "aise",
-      ""
-     ],
-     [
-      "del",
-      "quelques",
-      ""
-     ],
-     [
-      "del",
-      "biscottes",
-      ""
-     ],
-     [
-      "sub",
-      "je",
+      "ins",
+      "",
       "diète"
      ],
      [
-      "sub",
-      "pris",
+      "ins",
+      "",
       "un"
      ],
      [
       "sub",
-      "ou",
+      "lire",
       "peu"
      ],
      [
       "sub",
-      "une",
+      "quelques",
       "de"
      ],
      [
-      "sub",
-      "machinalement",
+      "ok",
+      "biscottes",
       "biscottes"
      ],
      [
-      "sub",
-      "la",
+      "ok",
+      "j'",
       "j'"
+     ],
+     [
+      "ok",
+      "en",
+      "en"
+     ],
+     [
+      "del",
+      "pris",
+      ""
      ],
      [
       "ill",
       "<ill>",
-      "en fis <?>"
+      ""
+     ],
+     [
+      "del",
+      "une",
+      ""
+     ],
+     [
+      "del",
+      "machinalement",
+      ""
+     ],
+     [
+      "sub",
+      "la",
+      "fis"
+     ],
+     [
+      "sub",
+      "trempai",
+      "<?>"
      ],
      [
       "ok",
@@ -2182,13 +2290,23 @@
       "et"
      ],
      [
-      "ill",
-      "<ill>",
-      "trouvant bête m'"
+      "del",
+      "maman",
+      ""
      ],
      [
-      "sub",
-      "apporté",
+      "ill",
+      "<ill>",
+      "trouvant bête"
+     ],
+     [
+      "ok",
+      "m'",
+      "m'"
+     ],
+     [
+      "ok",
+      "apporta",
       "apporta"
      ],
      [
@@ -2197,9 +2315,19 @@
       "une"
      ],
      [
-      "ill",
-      "<ill>",
-      "<?> <?> avec"
+      "sub",
+      "tasse",
+      "<?>"
+     ],
+     [
+      "sub",
+      "brûlante",
+      "<?>"
+     ],
+     [
+      "ok",
+      "avec",
+      "avec"
      ],
      [
       "sub",
@@ -2212,32 +2340,29 @@
       "<?>"
      ]
     ],
-    "WER": 0.355,
-    "CER": 0.397
+    "WER": 0.316,
+    "CER": 0.35
    },
    "f06": {
-    "mots_reference": 193,
-    "erreurs_mots": 98,
-    "caracteres_reference": 834,
-    "erreurs_caracteres": 427,
+    "mots_reference": 228,
+    "erreurs_mots": 122,
+    "caracteres_reference": 968,
+    "erreurs_caracteres": 491,
     "abstentions": 1,
     "mots_modele": 221,
-    "mots_inventes": 21,
+    "mots_inventes": 18,
     "liste_inventes": [
      "envahit",
      "accompagnée",
      "rendu",
+     "vicissitudes",
      "indifférents",
      "remplit",
      "fort",
      "éternité",
-     "venait",
-     "triste",
      "parut",
-     "celui",
+     "venait-elle",
      "obscurité",
-     "lui-même",
-     "chercheur",
      "parmi",
      "ténèbres",
      "obscures",
@@ -2254,10 +2379,11 @@
      "on",
      "peutêtre"
     ],
-    "mots_empruntes_1913": 6,
+    "mots_empruntes_1913": 12,
     "passages_empruntes_1913": [
-     "rendu les vicissitudes",
-     "chercher et où"
+     "rendu les vicissitudes de la",
+     "était liée au goût",
+     "d' où venait-elle"
     ],
     "alignement": [
      [
@@ -2306,13 +2432,13 @@
       "la"
      ],
      [
-      "ok",
-      "portai",
-      "portai"
+      "del",
+      "mis",
+      ""
      ],
      [
       "del",
-      "à",
+      "dans",
       ""
      ],
      [
@@ -2321,9 +2447,9 @@
       ""
      ],
      [
-      "del",
+      "sub",
       "bouche",
-      ""
+      "portai"
      ],
      [
       "ok",
@@ -2331,18 +2457,13 @@
       "en"
      ],
      [
-      "del",
-      "même",
-      ""
-     ],
-     [
       "sub",
-      "temps",
+      "même",
       "bouche"
      ],
      [
       "sub",
-      "qu'",
+      "temps",
       "avec"
      ],
      [
@@ -2411,8 +2532,18 @@
       "même"
      ],
      [
-      "ill",
-      "<ill>",
+      "del",
+      "je",
+      ""
+     ],
+     [
+      "del",
+      "tressaillis",
+      ""
+     ],
+     [
+      "del",
+      "attentif",
       ""
      ],
      [
@@ -2457,12 +2588,17 @@
      ],
      [
       "del",
-      "s'",
+      "n'",
+      ""
+     ],
+     [
+      "del",
+      "était",
       ""
      ],
      [
       "sub",
-      "était",
+      "pas",
       "envahit"
      ],
      [
@@ -2501,8 +2637,78 @@
       "cause"
      ],
      [
+      "sub",
+      "il",
+      "qui"
+     ],
+     [
+      "ok",
+      "m'",
+      "m'"
+     ],
+     [
+      "ok",
+      "avait",
+      "avait"
+     ],
+     [
+      "del",
+      "remplis",
+      ""
+     ],
+     [
+      "del",
+      "d'",
+      ""
+     ],
+     [
+      "del",
+      "une",
+      ""
+     ],
+     [
+      "del",
+      "essence",
+      ""
+     ],
+     [
       "ill",
       "<ill>",
+      ""
+     ],
+     [
+      "del",
+      "d'",
+      ""
+     ],
+     [
+      "del",
+      "une",
+      ""
+     ],
+     [
+      "del",
+      "essence",
+      ""
+     ],
+     [
+      "del",
+      "précieuse",
+      ""
+     ],
+     [
+      "del",
+      "comme",
+      ""
+     ],
+     [
+      "ill",
+      "<ill>",
+      ""
+     ],
+     [
+      "del",
+      "l'",
       ""
      ],
      [
@@ -2511,33 +2717,48 @@
       ""
      ],
      [
+      "del",
+      "est",
+      ""
+     ],
+     [
       "ill",
       "<ill>",
-      "qui m' avait"
+      ""
      ],
      [
-      "sub",
+      "del",
       "qui",
-      "rendu"
+      ""
      ],
      [
-      "sub",
+      "del",
       "me",
-      "les"
+      ""
      ],
      [
       "sub",
       "rendait",
+      "rendu"
+     ],
+     [
+      "ok",
+      "les",
+      "les"
+     ],
+     [
+      "sub",
+      "contingences",
       "vicissitudes"
      ],
      [
-      "sub",
-      "les",
+      "ok",
+      "de",
       "de"
      ],
      [
-      "sub",
-      "vicissitudes",
+      "ok",
+      "la",
       "la"
      ],
      [
@@ -2606,44 +2827,49 @@
       "amour"
      ],
      [
-      "ins",
-      "",
+      "del",
+      "à",
+      ""
+     ],
+     [
+      "del",
+      "un",
+      ""
+     ],
+     [
+      "del",
+      "coeur",
+      ""
+     ],
+     [
+      "del",
+      "dans",
+      ""
+     ],
+     [
+      "sub",
+      "lequel",
       "quand"
      ],
      [
-      "sub",
-      "en",
+      "ok",
+      "il",
       "il"
      ],
      [
-      "ok",
-      "me",
-      "me"
+      "ill",
+      "<ill>",
+      "me remplit"
      ],
      [
       "sub",
-      "remplissant",
-      "remplit"
-     ],
-     [
-      "ok",
-      "d'",
+      "ou",
       "d'"
      ],
      [
-      "ok",
-      "une",
+      "sub",
+      "plutôt",
       "une"
-     ],
-     [
-      "del",
-      "essence",
-      ""
-     ],
-     [
-      "del",
-      "précieuse",
-      ""
      ],
      [
       "ok",
@@ -2726,13 +2952,13 @@
       "me"
      ],
      [
-      "ok",
-      "sentais",
+      "sub",
+      "plus",
       "sentais"
      ],
      [
-      "ok",
-      "plus",
+      "sub",
+      "senti",
       "plus"
      ],
      [
@@ -2751,39 +2977,29 @@
       "mortel"
      ],
      [
-      "del",
-      "d'",
-      ""
+      "ill",
+      "<ill>",
+      "je me sentais"
      ],
      [
-      "del",
-      "où",
-      ""
-     ],
-     [
-      "sub",
-      "avait",
-      "je"
-     ],
-     [
-      "sub",
-      "pu",
-      "me"
-     ],
-     [
-      "sub",
-      "me",
-      "sentais"
-     ],
-     [
-      "sub",
-      "venir",
+      "ins",
+      "",
       "fort"
      ],
      [
-      "ill",
-      "<ill>",
-      "pour l' éternité"
+      "sub",
+      "de",
+      "pour"
+     ],
+     [
+      "ok",
+      "l'",
+      "l'"
+     ],
+     [
+      "sub",
+      "être",
+      "éternité"
      ],
      [
       "ok",
@@ -2797,17 +3013,12 @@
      ],
      [
       "del",
-      "m'",
+      "me",
       ""
      ],
      [
-      "del",
-      "était",
-      ""
-     ],
-     [
-      "sub",
-      "venue",
+      "ok",
+      "venait",
       "venait"
      ],
      [
@@ -2821,11 +3032,6 @@
       "félicité"
      ],
      [
-      "ok",
-      "cette",
-      "cette"
-     ],
-     [
       "del",
       "qui",
       ""
@@ -2834,6 +3040,11 @@
       "ill",
       "<ill>",
       ""
+     ],
+     [
+      "sub",
+      "loin",
+      "cette"
      ],
      [
       "sub",
@@ -2861,13 +3072,13 @@
       "ennui"
      ],
      [
-      "ok",
-      "et",
+      "ins",
+      "",
       "et"
      ],
      [
-      "ok",
-      "des",
+      "sub",
+      "les",
       "des"
      ],
      [
@@ -2896,19 +3107,19 @@
       "la"
      ],
      [
-      "del",
-      "petite",
-      ""
+      "ins",
+      "",
+      "plus"
      ],
      [
-      "del",
+      "ok",
+      "triste",
+      "triste"
+     ],
+     [
+      "ok",
       "journée",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      "plus triste journée"
+      "journée"
      ],
      [
       "sub",
@@ -2936,38 +3147,8 @@
       "sentais"
      ],
      [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "qu'",
-      ""
-     ],
-     [
-      "del",
-      "elle",
-      ""
-     ],
-     [
-      "del",
-      "était",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
-      ""
-     ],
-     [
-      "del",
-      "en",
-      ""
-     ],
-     [
-      "sub",
-      "moi",
+      "ok",
+      "bien",
       "bien"
      ],
      [
@@ -2981,13 +3162,53 @@
       "elle"
      ],
      [
+      "del",
+      "liée",
+      ""
+     ],
+     [
+      "del",
+      "s'",
+      ""
+     ],
+     [
       "ok",
       "était",
       "était"
      ],
      [
-      "ok",
-      "liée",
+      "del",
+      "alliée",
+      ""
+     ],
+     [
+      "del",
+      "en",
+      ""
+     ],
+     [
+      "del",
+      "moi",
+      ""
+     ],
+     [
+      "del",
+      "au",
+      ""
+     ],
+     [
+      "del",
+      "moment",
+      ""
+     ],
+     [
+      "del",
+      "où",
+      ""
+     ],
+     [
+      "sub",
+      "la",
       "liée"
      ],
      [
@@ -3046,11 +3267,6 @@
       "dépassait"
      ],
      [
-      "del",
-      "excédait",
-      ""
-     ],
-     [
       "ok",
       "infiniment",
       "infiniment"
@@ -3076,9 +3292,14 @@
       "où"
      ],
      [
-      "ok",
-      "venait-elle",
-      "venait-elle"
+      "del",
+      "était-elle",
+      ""
+     ],
+     [
+      "del",
+      "venue",
+      ""
      ],
      [
       "del",
@@ -3086,9 +3307,9 @@
       ""
      ],
      [
-      "del",
+      "sub",
       "signifiait-elle",
-      ""
+      "venait-elle"
      ],
      [
       "ok",
@@ -3181,9 +3402,69 @@
       "fois"
      ],
      [
+      "sub",
+      "là",
+      "celui"
+     ],
+     [
+      "ok",
+      "qui",
+      "qui"
+     ],
+     [
       "ins",
       "",
-      "celui"
+      "cherche"
+     ],
+     [
+      "sub",
+      "minute",
+      "et"
+     ],
+     [
+      "sub",
+      "incertaine",
+      "la"
+     ],
+     [
+      "ill",
+      "<ill>",
+      "lumière qui éclaire"
+     ],
+     [
+      "sub",
+      "se",
+      "ce"
+     ],
+     [
+      "sub",
+      "sent",
+      "tout"
+     ],
+     [
+      "sub",
+      "dépassé",
+      "d'"
+     ],
+     [
+      "sub",
+      "par",
+      "obscurité"
+     ],
+     [
+      "ok",
+      "lui-même",
+      "lui-même"
+     ],
+     [
+      "ins",
+      "",
+      "et"
+     ],
+     [
+      "ins",
+      "",
+      "lui"
      ],
      [
       "ins",
@@ -3196,68 +3477,18 @@
       "cherche"
      ],
      [
-      "ins",
-      "",
-      "et"
-     ],
-     [
-      "sub",
-      "le",
-      "la"
-     ],
-     [
-      "sub",
-      "seul",
-      "lumière"
-     ],
-     [
-      "ok",
-      "qui",
-      "qui"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "éclaire ce tout"
-     ],
-     [
-      "ins",
-      "",
-      "d'"
-     ],
-     [
-      "ins",
-      "",
-      "obscurité"
-     ],
-     [
-      "ins",
-      "",
-      "lui-même"
-     ],
-     [
-      "sub",
-      "incertaine",
-      "et"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "lui qui cherche"
-     ],
-     [
       "ok",
       "le",
       "le"
      ],
      [
-      "ins",
-      "",
+      "ok",
+      "chercheur",
       "chercheur"
      ],
      [
-      "ins",
-      "",
+      "ok",
+      "il",
       "il"
      ],
      [
@@ -3266,34 +3497,54 @@
       "y"
      ],
      [
-      "ins",
-      "",
+      "sub",
+      "est",
       "voit"
      ],
      [
       "sub",
-      "seul",
+      "aussi",
       "parmi"
      ],
      [
-      "ill",
-      "<ill>",
-      "les ténèbres obscures"
+      "sub",
+      "le",
+      "les"
+     ],
+     [
+      "sub",
+      "pays",
+      "ténèbres"
+     ],
+     [
+      "sub",
+      "obscur",
+      "obscures"
+     ],
+     [
+      "ok",
+      "où",
+      "où"
+     ],
+     [
+      "ins",
+      "",
+      "l'"
      ],
      [
       "sub",
       "il",
-      "où"
+      "on"
      ],
      [
       "sub",
-      "est",
-      "l'"
+      "lui",
+      "hésite"
      ],
      [
-      "ill",
-      "<ill>",
-      "on hésite à"
+      "sub",
+      "faut",
+      "à"
      ],
      [
       "ok",
@@ -3306,39 +3557,49 @@
       "et"
      ],
      [
-      "ins",
-      "",
+      "ok",
+      "où",
       "où"
      ],
      [
-      "sub",
-      "ce",
+      "ins",
+      "",
       "tous"
      ],
      [
       "sub",
-      "n'",
+      "son",
       "ses"
      ],
      [
       "sub",
-      "est",
+      "bagage",
       "bagages"
      ],
      [
-      "sub",
-      "pas",
+      "ok",
+      "ne",
       "ne"
      ],
      [
-      "sub",
-      "seulement",
+      "ok",
+      "lui",
       "lui"
      ],
      [
-      "ill",
-      "<ill>",
-      "servent de rien"
+      "sub",
+      "servait",
+      "servent"
+     ],
+     [
+      "ok",
+      "de",
+      "de"
+     ],
+     [
+      "ok",
+      "rien",
+      "rien"
      ],
      [
       "sub",
@@ -3446,31 +3707,31 @@
       "peutêtre"
      ]
     ],
-    "WER": 0.508,
-    "CER": 0.512
+    "WER": 0.535,
+    "CER": 0.507
    }
   }
  },
  "htr-kraken-lectaurep": {
   "total": {
-   "mots_reference": 286,
-   "erreurs_mots": 294,
-   "caracteres_reference": 1182,
-   "erreurs_caracteres": 1272,
+   "mots_reference": 326,
+   "erreurs_mots": 319,
+   "caracteres_reference": 1371,
+   "erreurs_caracteres": 1368,
    "abstentions": 0,
    "mots_modele": 343,
    "mots_inventes": 7,
-   "non_mots": 282,
+   "non_mots": 283,
    "mots_empruntes_1913": 0,
-   "WER": 1.028,
-   "CER": 1.076
+   "WER": 0.979,
+   "CER": 0.998
   },
   "folios": {
    "f05": {
-    "mots_reference": 93,
-    "erreurs_mots": 90,
-    "caracteres_reference": 348,
-    "erreurs_caracteres": 351,
+    "mots_reference": 98,
+    "erreurs_mots": 95,
+    "caracteres_reference": 403,
+    "erreurs_caracteres": 398,
     "abstentions": 0,
     "mots_modele": 92,
     "mots_inventes": 1,
@@ -3571,69 +3832,69 @@
       ""
      ],
      [
-      "del",
-      "avait",
-      ""
-     ],
-     [
-      "del",
-      "bien",
-      ""
-     ],
-     [
-      "del",
-      "des",
-      ""
-     ],
-     [
-      "del",
-      "années",
-      ""
-     ],
-     [
-      "del",
-      "que",
-      ""
-     ],
-     [
-      "del",
-      "tout",
-      ""
-     ],
-     [
-      "del",
-      "ce",
-      ""
-     ],
-     [
-      "del",
-      "qui",
-      ""
-     ],
-     [
-      "del",
-      "n'",
-      ""
-     ],
-     [
-      "del",
-      "était",
-      ""
-     ],
-     [
-      "del",
-      "pas",
-      ""
-     ],
-     [
       "sub",
-      "le",
+      "avait",
       "9"
      ],
      [
       "sub",
-      "théâtre",
+      "bien",
       "ar"
+     ],
+     [
+      "sub",
+      "des",
+      "et"
+     ],
+     [
+      "sub",
+      "années",
+      "le"
+     ],
+     [
+      "sub",
+      "que",
+      "e"
+     ],
+     [
+      "sub",
+      "tout",
+      "ancen"
+     ],
+     [
+      "sub",
+      "ce",
+      "re"
+     ],
+     [
+      "sub",
+      "qui",
+      "let"
+     ],
+     [
+      "sub",
+      "n'",
+      "a"
+     ],
+     [
+      "sub",
+      "était",
+      "qr"
+     ],
+     [
+      "sub",
+      "pas",
+      "lit"
+     ],
+     [
+      "sub",
+      "cette",
+      "la"
+     ],
+     [
+      "sub",
+      "heure",
+      "allehonte"
      ],
      [
       "ok",
@@ -3641,19 +3902,19 @@
       "et"
      ],
      [
+      "sub",
+      "ce",
+      "a"
+     ],
+     [
+      "sub",
+      "théâtre",
+      "lbeate"
+     ],
+     [
       "ok",
-      "le",
-      "le"
-     ],
-     [
-      "del",
-      "drame",
-      ""
-     ],
-     [
-      "del",
       "de",
-      ""
+      "de"
      ],
      [
       "del",
@@ -3671,108 +3932,83 @@
       ""
      ],
      [
-      "sub",
+      "del",
       "combray",
-      "e"
+      ""
      ],
      [
-      "sub",
+      "del",
       "n'",
-      "ancen"
+      ""
      ],
      [
-      "sub",
+      "del",
       "existait",
-      "re"
+      ""
      ],
      [
-      "sub",
+      "del",
       "plus",
-      "let"
+      ""
      ],
      [
-      "sub",
+      "del",
       "pour",
-      "a"
+      ""
      ],
      [
-      "sub",
+      "del",
       "moi",
-      "qr"
+      ""
      ],
      [
       "sub",
       "quand",
-      "lit"
+      "lun"
      ],
      [
       "sub",
       "un",
-      "la"
+      "catin"
      ],
      [
       "sub",
       "hiver",
-      "allehonte"
+      "acabyy"
      ],
      [
       "sub",
       "comme",
-      "et"
-     ],
-     [
-      "sub",
-      "je",
-      "a"
-     ],
-     [
-      "sub",
-      "rentrais",
-      "lbeate"
-     ],
-     [
-      "sub",
-      "des",
-      "de"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "lun catin acabyy"
-     ],
-     [
-      "sub",
-      "ma",
       "apxe"
      ],
      [
       "sub",
-      "mère",
+      "je",
       "let"
      ],
      [
       "sub",
-      "voulut",
+      "rentrais",
       "1"
      ],
      [
       "sub",
-      "me",
+      "des",
       "rus"
      ],
      [
       "sub",
-      "faire",
+      "dernières",
       "jun"
      ],
      [
       "sub",
-      "un",
+      "triste",
       "aa"
      ],
      [
       "sub",
-      "peu",
+      "dégoûté",
       "bares"
      ],
      [
@@ -3782,62 +4018,77 @@
      ],
      [
       "del",
-      "thé",
-      ""
-     ],
-     [
-      "ill",
-      "<ill>",
+      "ma",
       ""
      ],
      [
       "sub",
-      "voyant",
+      "médiocrité",
       "besex"
      ],
      [
       "sub",
-      "que",
+      "et",
       "slere"
      ],
      [
       "sub",
-      "j'",
+      "de",
       "vente"
      ],
      [
       "sub",
-      "avais",
+      "la",
       "jole"
      ],
      [
       "sub",
-      "froid",
+      "médiocrité",
       "en"
      ],
      [
-      "ill",
-      "<ill>",
-      "a 9 a"
+      "sub",
+      "ma",
+      "a"
      ],
      [
       "sub",
-      "et",
-      "le"
+      "mère",
+      "9"
      ],
      [
-      "ill",
-      "<ill>",
-      "l dei si"
+      "sub",
+      "voulut",
+      "a"
      ],
      [
       "sub",
       "me",
+      "le"
+     ],
+     [
+      "sub",
+      "faire",
+      "l"
+     ],
+     [
+      "sub",
+      "un",
+      "dei"
+     ],
+     [
+      "sub",
+      "peu",
+      "si"
+     ],
+     [
+      "sub",
+      "de",
       "hue"
      ],
      [
       "sub",
-      "ravisai",
+      "thé",
       "cule"
      ],
      [
@@ -3877,82 +4128,82 @@
      ],
      [
       "sub",
-      "en",
+      "apporta",
       "d"
      ],
      [
       "sub",
-      "apporta",
+      "avec",
       "lle"
      ],
      [
       "sub",
-      "avec",
+      "sans",
       "dul"
      ],
      [
       "sub",
-      "ce",
+      "que",
       "s"
      ],
      [
       "sub",
-      "que",
+      "j'",
       "le"
      ],
      [
       "sub",
-      "j'",
+      "y",
       "par"
      ],
      [
       "sub",
-      "y",
+      "fisse",
       "aus"
      ],
      [
       "sub",
-      "trouve",
+      "attention",
       "em"
      ],
      [
       "sub",
-      "d'",
+      "car",
       "ale"
      ],
      [
       "sub",
-      "abord",
+      "je",
       "arce"
      ],
      [
       "sub",
-      "car",
+      "m'",
       "15"
      ],
      [
       "sub",
-      "je",
+      "étais",
       "4"
      ],
      [
       "sub",
-      "n'",
+      "mis",
       "g"
      ],
      [
       "sub",
-      "étais",
+      "tout",
       "rore"
      ],
      [
       "sub",
-      "pas",
+      "de",
       "mbe"
      ],
      [
       "sub",
-      "tout",
+      "suite",
       "cn"
      ],
      [
@@ -3962,48 +4213,38 @@
      ],
      [
       "sub",
-      "fait",
+      "lire",
       "cli"
      ],
      [
       "sub",
-      "à",
+      "quelques",
       "n"
      ],
      [
       "sub",
-      "l'",
+      "biscottes",
       "lt"
      ],
      [
       "sub",
-      "aise",
+      "j'",
       "am"
      ],
      [
       "sub",
-      "quelques",
+      "en",
       "ice"
      ],
      [
       "sub",
-      "biscottes",
+      "pris",
       "eu"
      ],
      [
-      "sub",
-      "je",
-      "t"
-     ],
-     [
-      "sub",
-      "pris",
-      "d"
-     ],
-     [
-      "sub",
-      "ou",
-      "15"
+      "ill",
+      "<ill>",
+      "t d 15"
      ],
      [
       "sub",
@@ -4021,23 +4262,33 @@
       "pon"
      ],
      [
-      "ill",
-      "<ill>",
-      "tscolly ap rch"
+      "sub",
+      "trempai",
+      "tscolly"
      ],
      [
       "sub",
       "et",
-      "leat"
+      "ap"
+     ],
+     [
+      "sub",
+      "maman",
+      "rch"
      ],
      [
       "ill",
       "<ill>",
-      "à lesa aaise"
+      "leat à lesa"
      ],
      [
       "sub",
-      "apporté",
+      "m'",
+      "aaise"
+     ],
+     [
+      "sub",
+      "apporta",
       "mrte"
      ],
      [
@@ -4046,9 +4297,19 @@
       "onblle"
      ],
      [
-      "ill",
-      "<ill>",
-      "au re boil"
+      "sub",
+      "tasse",
+      "au"
+     ],
+     [
+      "sub",
+      "brûlante",
+      "re"
+     ],
+     [
+      "sub",
+      "avec",
+      "boil"
      ],
      [
       "sub",
@@ -4061,14 +4322,14 @@
       "depnil"
      ]
     ],
-    "WER": 0.968,
-    "CER": 1.009
+    "WER": 0.969,
+    "CER": 0.988
    },
    "f06": {
-    "mots_reference": 193,
-    "erreurs_mots": 204,
-    "caracteres_reference": 834,
-    "erreurs_caracteres": 921,
+    "mots_reference": 228,
+    "erreurs_mots": 224,
+    "caracteres_reference": 968,
+    "erreurs_caracteres": 970,
     "abstentions": 0,
     "mots_modele": 251,
     "mots_inventes": 6,
@@ -4080,7 +4341,7 @@
      "part",
      "ronce"
     ],
-    "non_mots": 205,
+    "non_mots": 206,
     "liste_non_mots": [
      "d",
      "tlé",
@@ -4199,6 +4460,7 @@
      "list",
      "puée",
      "mo",
+     "pu",
      "iau",
      "agrne",
      "bll",
@@ -4312,183 +4574,193 @@
       "et"
      ],
      [
-      "ins",
-      "",
-      "gond"
-     ],
-     [
-      "ins",
-      "",
-      "lle"
-     ],
-     [
-      "ins",
-      "",
-      "2t"
-     ],
-     [
       "sub",
       "quand",
-      "a"
+      "gond"
      ],
      [
       "sub",
       "elle",
-      "cie"
+      "lle"
      ],
      [
       "sub",
       "fut",
-      "le"
+      "2t"
      ],
      [
       "sub",
       "amollie",
-      "r"
+      "a"
      ],
      [
       "sub",
       "la",
-      "d"
+      "cie"
      ],
      [
       "sub",
-      "portai",
-      "o"
+      "mis",
+      "le"
      ],
      [
       "sub",
-      "à",
-      "eu"
+      "dans",
+      "r"
      ],
      [
       "sub",
       "ma",
-      "hrcle"
+      "d"
      ],
      [
       "sub",
       "bouche",
-      "enboset"
+      "o"
      ],
      [
       "sub",
       "en",
-      "pargee"
+      "eu"
      ],
      [
       "sub",
       "même",
-      "are"
+      "hrcle"
      ],
      [
       "sub",
       "temps",
-      "liisn"
-     ],
-     [
-      "sub",
-      "qu'",
-      "re"
+      "enboset"
      ],
      [
       "sub",
       "une",
-      "ggee"
+      "pargee"
      ],
      [
       "sub",
       "gorgée",
-      "à"
+      "are"
      ],
      [
       "sub",
       "de",
-      "lbé"
+      "liisn"
      ],
      [
       "sub",
       "thé",
-      "4os"
+      "re"
      ],
      [
       "sub",
       "mais",
+      "ggee"
+     ],
+     [
+      "ok",
+      "à",
+      "à"
+     ],
+     [
+      "ins",
+      "",
+      "lbé"
+     ],
+     [
+      "ins",
+      "",
+      "4os"
+     ],
+     [
+      "ins",
+      "",
       "il"
      ],
      [
       "sub",
-      "à",
+      "l'",
       "futp"
      ],
      [
       "sub",
-      "l'",
+      "instant",
       "agill"
      ],
      [
       "sub",
-      "instant",
+      "même",
       "l"
      ],
      [
       "sub",
-      "même",
+      "je",
       "sln"
      ],
      [
-      "ill",
-      "<ill>",
-      "lot sa à"
+      "sub",
+      "tressaillis",
+      "lot"
+     ],
+     [
+      "sub",
+      "attentif",
+      "sa"
      ],
      [
       "sub",
       "un",
+      "à"
+     ],
+     [
+      "sub",
+      "plaisir",
       "la"
      ],
      [
       "sub",
-      "plaisir",
+      "délicieux",
       "tal"
      ],
      [
       "sub",
-      "délicieux",
+      "m'",
       "rid"
      ],
      [
       "sub",
-      "m'",
+      "avait",
       "lh"
      ],
      [
       "sub",
-      "avait",
+      "envahi",
       "asie"
      ],
      [
       "sub",
-      "envahi",
+      "plaisir",
       "pant"
      ],
      [
       "sub",
-      "plaisir",
+      "qui",
       "coi"
      ],
      [
       "sub",
-      "qui",
+      "n'",
       "alcc"
      ],
      [
       "sub",
-      "s'",
+      "était",
       "t"
      ],
      [
       "sub",
-      "était",
+      "pas",
       "vivellx"
      ],
      [
@@ -4522,123 +4794,113 @@
       "le"
      ],
      [
-      "sub",
-      "sa",
+      "ins",
+      "",
       "rate"
      ],
      [
       "sub",
-      "cause",
+      "sa",
       "am"
      ],
      [
-      "ill",
-      "<ill>",
-      "case p a"
+      "sub",
+      "cause",
+      "case"
      ],
      [
       "sub",
-      "amour",
-      "let"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "eotaenet pa gar"
+      "il",
+      "p"
      ],
      [
       "sub",
-      "qui",
-      "aue"
-     ],
-     [
-      "sub",
-      "me",
-      "ae"
-     ],
-     [
-      "sub",
-      "rendait",
-      "t"
-     ],
-     [
-      "sub",
-      "les",
-      "flarct"
-     ],
-     [
-      "sub",
-      "vicissitudes",
-      "6"
-     ],
-     [
-      "sub",
-      "vie",
-      "eepelio"
-     ],
-     [
-      "sub",
-      "indifférentes",
-      "2"
-     ],
-     [
-      "sub",
-      "ses",
+      "m'",
       "a"
      ],
      [
       "sub",
-      "désastres",
-      "da"
+      "avait",
+      "let"
      ],
      [
       "sub",
-      "inoffensifs",
-      "ls"
+      "remplis",
+      "eotaenet"
      ],
      [
       "sub",
-      "la",
-      "cngyunl"
+      "d'",
+      "pa"
      ],
      [
       "sub",
-      "mort",
-      "lule"
+      "une",
+      "gar"
      ],
      [
       "sub",
-      "même",
-      "2o"
+      "essence",
+      "aue"
+     ],
+     [
+      "ill",
+      "<ill>",
+      "ae t flarct"
      ],
      [
       "sub",
-      "illusoire",
-      "serdsa"
+      "d'",
+      "6"
+     ],
+     [
+      "sub",
+      "une",
+      "eepelio"
+     ],
+     [
+      "sub",
+      "essence",
+      "2"
+     ],
+     [
+      "sub",
+      "précieuse",
+      "a"
      ],
      [
       "sub",
       "comme",
-      "dart"
+      "da"
      ],
      [
-      "sub",
-      "fait",
-      "nl"
+      "ill",
+      "<ill>",
+      "ls cngyunl lule"
      ],
      [
       "sub",
       "l'",
-      "be"
+      "2o"
      ],
      [
       "sub",
       "amour",
-      "1226"
+      "serdsa"
      ],
      [
       "sub",
-      "en",
+      "est",
+      "dart"
+     ],
+     [
+      "ill",
+      "<ill>",
+      "nl be 1226"
+     ],
+     [
+      "sub",
+      "qui",
       "dug"
      ],
      [
@@ -4648,568 +4910,598 @@
      ],
      [
       "sub",
-      "remplissant",
+      "rendait",
       "dustdu"
      ],
      [
       "sub",
-      "d'",
+      "les",
       "l"
      ],
      [
       "sub",
-      "une",
+      "contingences",
       "bocby"
      ],
      [
-      "sub",
-      "essence",
+      "ok",
+      "de",
       "de"
      ],
      [
-      "sub",
-      "précieuse",
+      "ok",
+      "la",
       "la"
      ],
      [
+      "del",
+      "vie",
+      ""
+     ],
+     [
       "sub",
-      "cette",
+      "indifférentes",
       "sie"
      ],
      [
       "sub",
-      "essence",
+      "ses",
       "a"
      ],
      [
       "sub",
-      "n'",
+      "désastres",
       "rfferets"
      ],
      [
       "sub",
-      "était",
+      "inoffensifs",
       "p"
      ],
      [
       "sub",
-      "pas",
+      "la",
       "abl"
      ],
      [
       "sub",
-      "en",
+      "mort",
       "dots"
      ],
      [
       "sub",
-      "moi",
+      "même",
       "asi"
      ],
      [
       "sub",
-      "elle",
+      "illusoire",
       "6"
      ],
      [
       "sub",
-      "était",
+      "comme",
       "le"
      ],
      [
       "sub",
-      "moi",
+      "fait",
       "part"
      ],
      [
       "sub",
-      "je",
+      "l'",
       "aue"
      ],
      [
       "sub",
-      "ne",
+      "amour",
       "lisorse"
      ],
      [
       "sub",
-      "me",
+      "à",
       "45"
      ],
      [
       "sub",
-      "sentais",
+      "un",
       "2"
      ],
      [
       "sub",
-      "plus",
+      "coeur",
       "73"
      ],
      [
       "sub",
-      "médiocre",
+      "dans",
       "d"
      ],
      [
       "sub",
-      "contingent",
+      "lequel",
       "eeposaae"
      ],
      [
       "sub",
-      "mortel",
+      "il",
       "pols"
      ],
      [
-      "sub",
-      "d'",
-      "4e"
+      "ill",
+      "<ill>",
+      "4e l elle"
      ],
      [
       "sub",
-      "où",
-      "l"
-     ],
-     [
-      "sub",
-      "avait",
-      "elle"
-     ],
-     [
-      "sub",
-      "pu",
+      "ou",
       "atat"
      ],
      [
       "sub",
-      "me",
+      "plutôt",
       "aus"
      ],
      [
       "sub",
-      "venir",
+      "cette",
       "as"
      ],
      [
-      "ill",
-      "<ill>",
-      "dl c lle"
+      "sub",
+      "essence",
+      "dl"
      ],
      [
       "sub",
-      "d'",
-      "ronce"
-     ],
-     [
-      "sub",
-      "où",
-      "mebrade"
-     ],
-     [
-      "sub",
-      "m'",
-      "pree"
+      "n'",
+      "c"
      ],
      [
       "sub",
       "était",
-      "2"
-     ],
-     [
-      "sub",
-      "venue",
-      "r"
-     ],
-     [
-      "sub",
-      "cette",
-      "ddete"
-     ],
-     [
-      "sub",
-      "félicité",
-      "crterget"
-     ],
-     [
-      "sub",
-      "cette",
-      "nalf"
-     ],
-     [
-      "sub",
-      "qui",
-      "net"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "ee 9 setspe"
-     ],
-     [
-      "sub",
-      "de",
-      "a"
-     ],
-     [
-      "sub",
-      "moi",
-      "a"
-     ],
-     [
-      "sub",
-      "de",
-      "e"
-     ],
-     [
-      "sub",
-      "l'",
-      "cid"
-     ],
-     [
-      "sub",
-      "ennui",
-      "al"
-     ],
-     [
-      "sub",
-      "et",
-      "filc"
-     ],
-     [
-      "sub",
-      "des",
-      "1"
-     ],
-     [
-      "sub",
-      "peines",
-      "nte"
-     ],
-     [
-      "sub",
-      "de",
-      "yd"
-     ],
-     [
-      "sub",
-      "la",
-      "tin"
-     ],
-     [
-      "sub",
-      "vie",
-      "cletta"
-     ],
-     [
-      "sub",
-      "la",
-      "accrit"
-     ],
-     [
-      "sub",
-      "petite",
-      "de"
-     ],
-     [
-      "sub",
-      "journée",
-      "cesnm"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "et btors de"
-     ],
-     [
-      "sub",
-      "mon",
-      "lesse"
-     ],
-     [
-      "sub",
-      "moi",
-      "la"
-     ],
-     [
-      "sub",
-      "médiocre",
-      "p"
-     ],
-     [
-      "sub",
-      "je",
-      "list"
-     ],
-     [
-      "sub",
-      "sentais",
-      "puée"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "mo pu iau"
-     ],
-     [
-      "sub",
-      "qu'",
-      "agrne"
-     ],
-     [
-      "sub",
-      "elle",
-      "bll"
-     ],
-     [
-      "sub",
-      "était",
-      "ald"
-     ],
-     [
-      "ill",
-      "<ill>",
-      "a lux arjtut"
-     ],
-     [
-      "sub",
-      "en",
-      "s"
-     ],
-     [
-      "sub",
-      "moi",
-      "et"
-     ],
-     [
-      "sub",
-      "qu'",
-      "clle"
-     ],
-     [
-      "sub",
-      "elle",
-      "dlit"
-     ],
-     [
-      "sub",
-      "était",
-      "ciee"
-     ],
-     [
-      "sub",
-      "liée",
-      "à"
-     ],
-     [
-      "sub",
-      "au",
-      "gul"
-     ],
-     [
-      "sub",
-      "goût",
-      "dle"
-     ],
-     [
-      "sub",
-      "de",
-      "bscutte"
-     ],
-     [
-      "sub",
-      "la",
-      "cletd"
-     ],
-     [
-      "sub",
-      "biscotte",
-      "d"
-     ],
-     [
-      "ok",
-      "et",
-      "et"
-     ],
-     [
-      "sub",
-      "que",
-      "de"
-     ],
-     [
-      "sub",
-      "pourtant",
-      "latet"
-     ],
-     [
-      "sub",
-      "elle",
-      "ille"
-     ],
-     [
-      "ok",
-      "le",
-      "le"
-     ],
-     [
-      "ins",
-      "",
-      "dsasitafrmp"
-     ],
-     [
-      "ins",
-      "",
-      "8'"
-     ],
-     [
-      "ins",
-      "",
-      "ditdt"
-     ],
-     [
-      "sub",
-      "dépassait",
-      "me"
-     ],
-     [
-      "sub",
-      "excédait",
-      "a"
-     ],
-     [
-      "sub",
-      "infiniment",
-      "u"
-     ],
-     [
-      "sub",
-      "qu'",
-      "doyt"
-     ],
-     [
-      "sub",
-      "était-elle",
-      "st"
-     ],
-     [
-      "sub",
-      "d'",
-      "ell"
-     ],
-     [
-      "sub",
-      "où",
-      "à"
-     ],
-     [
-      "sub",
-      "venait-elle",
-      "tabonl"
-     ],
-     [
-      "sub",
-      "que",
-      "ble"
-     ],
-     [
-      "sub",
-      "signifiait-elle",
-      "a"
-     ],
-     [
-      "sub",
-      "où",
-      "cpullie"
-     ],
-     [
-      "sub",
-      "l'",
-      "du"
-     ],
-     [
-      "sub",
-      "appréhender",
-      "gade"
-     ],
-     [
-      "sub",
-      "quand",
       "lle"
      ],
      [
       "sub",
-      "l'",
-      "pad"
+      "pas",
+      "ronce"
      ],
      [
       "sub",
-      "esprit",
-      "'apil"
+      "en",
+      "mebrade"
      ],
      [
       "sub",
-      "est",
-      "yt"
-     ],
-     [
-      "ok",
-      "le",
-      "le"
-     ],
-     [
-      "ins",
-      "",
-      "sui"
-     ],
-     [
-      "ins",
-      "",
-      "bnf"
-     ],
-     [
-      "ins",
-      "",
-      "prraie"
-     ],
-     [
-      "ins",
-      "",
-      "sle"
-     ],
-     [
-      "ins",
-      "",
-      "nentaie"
-     ],
-     [
-      "ins",
-      "",
-      "gen"
-     ],
-     [
-      "ins",
-      "",
-      "clarcle"
-     ],
-     [
-      "ins",
-      "",
-      "e"
+      "moi",
+      "pree"
      ],
      [
       "sub",
-      "seul",
-      "lr"
+      "elle",
+      "2"
      ],
      [
       "sub",
-      "qui",
-      "sldulle"
+      "était",
+      "r"
+     ],
+     [
+      "sub",
+      "moi",
+      "ddete"
+     ],
+     [
+      "sub",
+      "je",
+      "crterget"
+     ],
+     [
+      "sub",
+      "ne",
+      "nalf"
+     ],
+     [
+      "sub",
+      "me",
+      "net"
+     ],
+     [
+      "sub",
+      "plus",
+      "ee"
+     ],
+     [
+      "sub",
+      "senti",
+      "9"
+     ],
+     [
+      "sub",
+      "médiocre",
+      "setspe"
+     ],
+     [
+      "sub",
+      "contingent",
+      "a"
+     ],
+     [
+      "sub",
+      "mortel",
+      "a"
      ],
      [
       "ill",
       "<ill>",
-      "9 m p"
+      "e cid al"
+     ],
+     [
+      "sub",
+      "de",
+      "filc"
+     ],
+     [
+      "sub",
+      "l'",
+      "1"
+     ],
+     [
+      "sub",
+      "être",
+      "nte"
+     ],
+     [
+      "sub",
+      "d'",
+      "yd"
+     ],
+     [
+      "sub",
+      "où",
+      "tin"
+     ],
+     [
+      "sub",
+      "me",
+      "cletta"
+     ],
+     [
+      "sub",
+      "venait",
+      "accrit"
+     ],
+     [
+      "sub",
+      "cette",
+      "de"
+     ],
+     [
+      "sub",
+      "félicité",
+      "cesnm"
+     ],
+     [
+      "sub",
+      "qui",
+      "et"
+     ],
+     [
+      "ill",
+      "<ill>",
+      "btors de lesse"
+     ],
+     [
+      "sub",
+      "loin",
+      "la"
+     ],
+     [
+      "sub",
+      "de",
+      "p"
+     ],
+     [
+      "sub",
+      "moi",
+      "list"
+     ],
+     [
+      "sub",
+      "de",
+      "puée"
+     ],
+     [
+      "sub",
+      "l'",
+      "mo"
+     ],
+     [
+      "sub",
+      "ennui",
+      "pu"
+     ],
+     [
+      "sub",
+      "les",
+      "iau"
+     ],
+     [
+      "sub",
+      "peines",
+      "agrne"
+     ],
+     [
+      "sub",
+      "de",
+      "bll"
+     ],
+     [
+      "sub",
+      "la",
+      "ald"
+     ],
+     [
+      "sub",
+      "vie",
+      "a"
+     ],
+     [
+      "sub",
+      "la",
+      "lux"
+     ],
+     [
+      "sub",
+      "triste",
+      "arjtut"
+     ],
+     [
+      "sub",
+      "journée",
+      "s"
+     ],
+     [
+      "sub",
+      "mon",
+      "et"
+     ],
+     [
+      "sub",
+      "moi",
+      "clle"
+     ],
+     [
+      "sub",
+      "médiocre",
+      "dlit"
+     ],
+     [
+      "sub",
+      "je",
+      "ciee"
+     ],
+     [
+      "sub",
+      "sentais",
+      "à"
+     ],
+     [
+      "sub",
+      "bien",
+      "gul"
+     ],
+     [
+      "sub",
+      "qu'",
+      "dle"
+     ],
+     [
+      "sub",
+      "elle",
+      "bscutte"
+     ],
+     [
+      "sub",
+      "liée",
+      "cletd"
+     ],
+     [
+      "sub",
+      "s'",
+      "d"
+     ],
+     [
+      "sub",
+      "était",
+      "et"
+     ],
+     [
+      "sub",
+      "alliée",
+      "de"
+     ],
+     [
+      "sub",
+      "en",
+      "latet"
+     ],
+     [
+      "sub",
+      "moi",
+      "ille"
+     ],
+     [
+      "sub",
+      "au",
+      "le"
+     ],
+     [
+      "sub",
+      "moment",
+      "dsasitafrmp"
+     ],
+     [
+      "sub",
+      "où",
+      "8'"
+     ],
+     [
+      "sub",
+      "la",
+      "ditdt"
+     ],
+     [
+      "sub",
+      "au",
+      "me"
+     ],
+     [
+      "sub",
+      "goût",
+      "a"
+     ],
+     [
+      "sub",
+      "de",
+      "u"
+     ],
+     [
+      "sub",
+      "la",
+      "doyt"
+     ],
+     [
+      "sub",
+      "biscotte",
+      "st"
+     ],
+     [
+      "sub",
+      "et",
+      "ell"
+     ],
+     [
+      "sub",
+      "que",
+      "à"
+     ],
+     [
+      "sub",
+      "pourtant",
+      "tabonl"
+     ],
+     [
+      "sub",
+      "elle",
+      "ble"
+     ],
+     [
+      "sub",
+      "le",
+      "a"
+     ],
+     [
+      "sub",
+      "dépassait",
+      "cpullie"
+     ],
+     [
+      "sub",
+      "infiniment",
+      "du"
+     ],
+     [
+      "sub",
+      "qu'",
+      "gade"
+     ],
+     [
+      "sub",
+      "était-elle",
+      "lle"
+     ],
+     [
+      "sub",
+      "d'",
+      "pad"
+     ],
+     [
+      "sub",
+      "où",
+      "'apil"
+     ],
+     [
+      "sub",
+      "était-elle",
+      "yt"
+     ],
+     [
+      "sub",
+      "venue",
+      "le"
+     ],
+     [
+      "sub",
+      "que",
+      "sui"
+     ],
+     [
+      "sub",
+      "signifiait-elle",
+      "bnf"
+     ],
+     [
+      "sub",
+      "où",
+      "prraie"
+     ],
+     [
+      "sub",
+      "l'",
+      "sle"
+     ],
+     [
+      "sub",
+      "appréhender",
+      "nentaie"
+     ],
+     [
+      "sub",
+      "quand",
+      "gen"
+     ],
+     [
+      "sub",
+      "l'",
+      "clarcle"
+     ],
+     [
+      "sub",
+      "esprit",
+      "e"
+     ],
+     [
+      "sub",
+      "est",
+      "lr"
+     ],
+     [
+      "sub",
+      "là",
+      "sldulle"
+     ],
+     [
+      "sub",
+      "qui",
+      "9"
+     ],
+     [
+      "sub",
+      "minute",
+      "m"
      ],
      [
       "sub",
@@ -5219,91 +5511,131 @@
      [
       "ill",
       "<ill>",
-      "eon du cil"
+      "p eon du"
      ],
      [
       "sub",
-      "le",
+      "se",
+      "cil"
+     ],
+     [
+      "sub",
+      "sent",
       "a"
      ],
      [
       "sub",
-      "seul",
+      "dépassé",
       "t"
      ],
      [
-      "ill",
-      "<ill>",
-      "la goclele ee"
+      "sub",
+      "par",
+      "la"
      ],
      [
       "sub",
-      "il",
+      "lui-même",
+      "goclele"
+     ],
+     [
+      "sub",
+      "le",
+      "ee"
+     ],
+     [
+      "sub",
+      "chercheur",
       "sul"
      ],
      [
       "sub",
-      "est",
+      "il",
       "de"
      ],
      [
-      "ill",
-      "<ill>",
-      "caudeblp ie at"
+      "sub",
+      "est",
+      "caudeblp"
      ],
      [
       "sub",
-      "chercher",
+      "aussi",
+      "ie"
+     ],
+     [
+      "sub",
+      "le",
+      "at"
+     ],
+     [
+      "sub",
+      "pays",
       "pasie"
      ],
      [
       "sub",
-      "et",
+      "obscur",
       "le"
      ],
      [
       "sub",
-      "ce",
+      "où",
       "m"
      ],
      [
       "sub",
-      "n'",
+      "il",
       "rscns"
      ],
      [
       "sub",
-      "est",
+      "lui",
       "ll"
      ],
      [
       "sub",
-      "pas",
+      "faut",
       "fuf"
      ],
      [
       "sub",
-      "seulement",
+      "chercher",
       "guiclar"
      ],
      [
-      "ill",
-      "<ill>",
-      "et e bsolegeg"
+      "ok",
+      "et",
+      "et"
+     ],
+     [
+      "del",
+      "où",
+      ""
      ],
      [
       "sub",
-      "est",
+      "son",
+      "e"
+     ],
+     [
+      "sub",
+      "bagage",
+      "bsolegeg"
+     ],
+     [
+      "sub",
+      "ne",
       "rue"
      ],
      [
       "sub",
-      "une",
+      "lui",
       "le"
      ],
      [
       "sub",
-      "partie",
+      "servait",
       "sequet"
      ],
      [
@@ -5312,23 +5644,28 @@
       "de"
      ],
      [
-      "ins",
-      "",
+      "del",
+      "rien",
+      ""
+     ],
+     [
+      "sub",
+      "est",
       "a"
      ],
      [
-      "ins",
-      "",
+      "sub",
+      "une",
       "2t"
      ],
      [
-      "ins",
-      "",
+      "sub",
+      "partie",
       "a"
      ],
      [
-      "ins",
-      "",
+      "sub",
+      "de",
       "ait"
      ],
      [
@@ -5417,8 +5754,8 @@
       "let"
      ]
     ],
-    "WER": 1.057,
-    "CER": 1.104
+    "WER": 0.982,
+    "CER": 1.002
    }
   }
  }
